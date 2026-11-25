@@ -12,7 +12,7 @@ This guide is for the person who installs the page. The people who read it need 
   - Solar view picked as the solar panels' forecast in the Energy settings (step 4 below), for the coming days and the "wait" advice.
 - Optional: the Marketplace (Settings, Marketplace, built into Home Assistant 2026.11 and later) or, on older versions, [HACS](https://hacs.xyz), to install and update in a few clicks. Without either, copy the folder by hand.
 
-Developed and tested on Home Assistant 2026.9. Power sensors in the Energy settings are a fairly recent addition. On an older version, name the sensors yourself under [`sensors`](#sensors).
+Developed and tested on Home Assistant 2026.11.2. Power sensors in the Energy settings are a fairly recent addition. On an older version, name the sensors yourself under [`sensors`](#sensors).
 
 ## Install from the Marketplace
 
