@@ -327,7 +327,7 @@ export const STRINGS = {
       shareNumber: "Część dzisiejszego zużycia pokryta przez słońce i baterię",
       hoursBars: "Linie: energia każdej godziny w kWh, ile dało słońce, zużył dom i dała sieć",
       dayToday: "Pusty punkt: dzisiaj, jeszcze trwa",
-      dayTodayEnd: "Jasny punkt przy dzisiaj: gdzie dzień powinien się zakończyć, według prognozy",
+      dayTodayEnd: "Jasny punkt pokazuje szacowaną sumę dzisiejszego dnia na jego koniec.",
       shareSun: "Słońce: energia zużyta prosto ze słońca",
       shareBattery: "Bateria: energia zgromadzona wcześniej w baterii",
       shareGrid: "Z sieci: energia kupiona",

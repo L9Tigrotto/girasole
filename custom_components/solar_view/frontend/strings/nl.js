@@ -327,7 +327,7 @@ export const STRINGS = {
       shareNumber: "Het deel van het verbruik van vandaag dat zon en batterij leverden",
       hoursBars: "Lijnen: de energie van elk uur in kWh, wat de zon leverde, het huis gebruikte en het net gaf",
       dayToday: "Holle punt: vandaag, nog bezig",
-      dayTodayEnd: "Lichte punt bij vandaag: waar de dag naar verwachting eindigt",
+      dayTodayEnd: "De lichte punt toont het geschatte totaal van vandaag aan het eind van de dag.",
       shareSun: "Zon: energie die direct van de zon komt",
       shareBattery: "Batterij: energie die eerder in de batterij is opgeslagen",
       shareGrid: "Van het net: gekochte energie",
