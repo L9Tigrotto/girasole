@@ -34,7 +34,7 @@ function energyView({ data, now, clock, pick }) {
         ...(ringsAhead(data) ? ["help.shareAhead"] : [])],
       hoursToday: ["help.hoursBars", ...(data.outlook?.hoursAhead || weatherOnly(data) ? ["help.hoursGhost"] : []),
         ...(noChargeLevel ? [] : ["help.hoursLine", ...(data.outlook?.hoursAhead ? ["help.hoursAhead"] : []), "help.hoursFloor"]), "help.hoursPick"],
-      daily: ["help.monthBars", ...(coming?.end != null ? ["help.monthEnd"] : []), "help.dayLine", ...(coming?.days.length ? ["help.monthAhead"] : []), "help.dayToday", "help.dayPick"],
+      daily: ["help.monthBars", ...(coming?.end != null ? ["help.monthEnd"] : []), "help.dayLine", ...(coming?.days.length ? ["help.monthAhead"] : []), "help.dayToday", ...(coming?.today != null ? ["help.dayTodayEnd"] : []), "help.dayPick"],
     } };
 }
 function energyPage(v, lines, format, clock) {

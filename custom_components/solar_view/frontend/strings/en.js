@@ -343,6 +343,7 @@ export const STRINGS = {
       shareNumber: "The share of today's use supplied by the sun and the battery",
       hoursBars: "Lines: each hour's energy in kWh, what the sun made, what the house used and what came from the grid",
       dayToday: "Hollow dot: today, still under way",
+      dayTodayEnd: "Faded dot on today: where the day should end, from the forecast",
       shareSun: "Sun: energy used directly from the sun",
       shareBattery: "Battery: energy stored earlier in the battery",
       shareGrid: "From grid: energy bought",

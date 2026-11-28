@@ -80,7 +80,7 @@ function moneyView({ data, now, clock, pick }, payback = paybackView(data, now, 
   return { empty: !month && !payback && !recent && !prices, payback, sends: data.sends, recent, prices, month,
     help: {
       payback: ["help.paybackArc", "help.paybackCost", ...(paybackPredicts(data) ? ["help.paybackLeft"] : [])],
-      recent: ["help.returnsBar", ...(data.sends ? ["help.returnsSold"] : []), ...(coming?.days.length ? ["help.returnsAhead"] : []), "help.dayToday", "help.returnsPick"],
+      recent: ["help.returnsBar", ...(data.sends ? ["help.returnsSold"] : []), ...(coming?.days.length ? ["help.returnsAhead"] : []), "help.dayToday", ...(recent?.today != null ? ["help.dayTodayEnd"] : []), "help.returnsPick"],
       prices: ["help.pricesBuy", ...(runs ? ["help.pricesBands"] : []), ...(data.sends && sell != null ? ["help.pricesSell"] : []), "help.pricesRates", ...(bd?.estimate ? ["help.pricesEstimate"] : [])],
       table: ["help.balanceBars", ...(ghost ? ["help.balanceEnd"] : []), "help.balanceSplit", "help.balanceNet", ...(month && Object.values(month.months).some((m) => m.guess) ? ["help.balanceGuess"] : [])],
     } };

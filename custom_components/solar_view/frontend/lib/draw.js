@@ -79,6 +79,7 @@ const SWATCH = {
   line: `<path d="M1 13L9 8L17 10L29 3" fill="none" stroke-linejoin="round"/>`,
   lineAhead: `<path d="M1 13L9 8L17 10L29 3" fill="none" stroke-dasharray="4 3"/>`,
   hollow: `<circle cx="15" cy="8" r="4" class="hollow"/>`,
+  faded: `<circle cx="15" cy="8" r="3.5" class="faded"/>`,
   buy: `<path d="M27 8H3M9 2L3 8L9 14" fill="none"/>`,
   sell: `<path d="M3 8H27M21 2L27 8L21 14" fill="none"/>`,
   dotPick: `<circle cx="15" cy="5" r="4.5" stroke="none"/><rect x="6" y="12" width="18" height="4" rx="2" class="ink" stroke="none"/>`,
