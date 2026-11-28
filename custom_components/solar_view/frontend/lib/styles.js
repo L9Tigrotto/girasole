@@ -355,7 +355,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 .week .col i{position:absolute;left:50%;bottom:var(--v);width:6px;height:6px;margin:0 0 -3px -3px;border-radius:50%;background:var(--sun-mark,var(--sun))}
 /* The picked day: a big dot, its date in ink, its figures under the chart. Dates every 3 days and on the
    picked day, whose neighbours give it room. */
-.week li[aria-current] .col i{width:11px;height:11px;margin:0 0 -5.5px -5.5px;box-shadow:0 0 0 2px var(--paper)}
+.week li[aria-current] .col i:not(.est){width:11px;height:11px;margin:0 0 -5.5px -5.5px;box-shadow:0 0 0 2px var(--paper)}
 .week .date{padding:0 4px;border-radius:var(--pill);white-space:nowrap}
 .week li[aria-current] > .date{background:var(--ink);color:var(--paper)}
 .week li:is(.quiet:not([aria-current]),[aria-current] + li) > .date,.week li:has(+ li[aria-current]) > .date{visibility:hidden}
@@ -364,8 +364,8 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 /* Today, still arriving: a hollow dot. A day with no numbers on record, or still to come, keeps its place,
    with no dot. */
 .week li.today .col i{background:var(--paper);outline:2px solid var(--c);outline-offset:-2px}
-/* A day still to come, from the forecast: a faded dot on the dashed line. */
-.week li.ahead .col i{background:color-mix(in srgb,var(--c) 35%,var(--paper));outline:1.5px solid var(--c);outline-offset:-1.5px}
+/* A day still to come, from the forecast, and where today should end: a faded dot on the dashed line. */
+.week :is(li.ahead .col i,.col i.est){background:color-mix(in srgb,var(--c) 35%,var(--paper));outline:1.5px solid var(--c);outline-offset:-1.5px}
 .picked{margin-top:12px;font-size:var(--t-m);text-wrap:pretty}
 .picked b{font-weight:600}
 /* ‹ and › at the two ends of a picked hour's, day's or month's caption (see steps): 44 px to tap, centred on
@@ -526,11 +526,13 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 
 /* Tab bar, with Home Assistant's own menu button beside it when the sidebar is hidden. It floats over the
    pages, which scroll under it: their bottom padding is its height (--foot, measured in solar-view.js), so the
-   last card still clears it. Only the pill and the button take taps; the strip around them is the page's. */
-footer{position:absolute;z-index:2;left:0;right:0;bottom:0;zoom:var(--cap);display:flex;justify-content:center;align-items:center;gap:6px;
-  padding:6px 8px max(8px,env(safe-area-inset-bottom));pointer-events:none}
+   last card still clears it. Only the pill and the button take taps; the strip around them is the page's.
+   The pill sits in the middle, the button at the left edge; when the two do not fit so, the pill moves right. */
+footer{position:absolute;z-index:2;left:0;right:0;bottom:0;zoom:var(--cap);display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:6px;
+  padding:6px 10px max(8px,env(safe-area-inset-bottom));pointer-events:none}
 footer > *{pointer-events:auto}
-ha-menu-button{color:var(--ink)}
+ha-menu-button{grid-column:1;justify-self:start;color:var(--ink)}
+footer .tabs{grid-column:2}
 /* Each tab an icon above a short label. */
 .tabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:26px;background:var(--card);border:1px solid var(--card-line);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 18px -8px rgb(0 0 0 / .35)}

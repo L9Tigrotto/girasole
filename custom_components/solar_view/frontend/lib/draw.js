@@ -188,20 +188,25 @@ const monthSteps = (lines, currentMonth, at, named) => {
 // line; the days to come stay empty. `between` goes between the chart and the figures.
 // `ahead` holds the days to come after the last one of `list` as [kWh, hint, sentence] (see monthAhead): a
 // dashed line on from the last day's dot, a faded dot each, picked like a day on record, with the sentence
-// in place of figures.
-function dayLine(lines, format, key, list, v, name, line, at, { live = true, between = "", ahead = [] } = {}) {
+// in place of figures. `today` is where today (this month's last day on record) should end: a faded dot over
+// it, the dashed line running from yesterday through that dot instead of from today's so far, which early in
+// the day sits low and would read as a poor day.
+function dayLine(lines, format, key, list, v, name, line, at, { live = true, between = "", ahead = [], today = null } = {}) {
   const last = list.length - 1, n = daysIn(key), end = last + ahead.length;
   // A pick kept from a longer month (the 31st, now the 1st of the next) falls back to the last day.
   if (!(at >= 0 && at <= end)) at = last;
   const vals = Array.from({ length: n }, (_, i) => (list[i] ? v(list[i]) : ahead[i - list.length]?.[0] ?? null));
-  const g = lineGrid(Math.max(...vals.map((x) => x ?? 0), 0.01), format.num, Math.min(...vals.map((x) => x ?? 0), 0)), h = (x) => ((x - g.min) / g.span) * 100;
+  const est = live && last >= 0 && vals[last] !== null && Number.isFinite(today) ? today : null;
+  const g = lineGrid(Math.max(...vals.map((x) => x ?? 0), est ?? 0, 0.01), format.num, Math.min(...vals.map((x) => x ?? 0), est ?? 0, 0)), h = (x) => ((x - g.min) / g.span) * 100;
   const pt = (x, i) => `${(((i + 0.5) / n) * 100).toFixed(2)} ${(100 - h(x)).toFixed(2)}`;
   const d = vals.map((x, i) => (x === null || i > last ? "" : `${i && vals[i - 1] !== null ? "L" : "M"}${pt(x, i)}`)).join("");
-  const later = ahead.length ? vals.map((x, i) => (x === null || i < last || i > end ? "" : `${i > last && vals[i - 1] !== null ? "L" : "M"}${pt(x, i)}`)).join("") : "";
+  const dash = est === null ? vals : vals.map((x, i) => (i === last ? est : x)), from = est !== null && last > 0 ? last - 1 : last;
+  const later = ahead.length || est !== null ? dash.map((x, i) => (x === null || i < from || i > end ? "" : `${i > from && dash[i - 1] !== null ? "L" : "M"}${pt(x, i)}`)).join("") : "";
   const days = vals.map((x, i) => {
     const day = list[i], coming = ahead[i - list.length];
     const className = [i % 3 && "quiet", coming ? "ahead" : !day ? "future" : x === null ? "none" : live && i === last && "today"].filter(Boolean).join(" ");
-    return `<li ${day ? hint(name(day, x), "button") : coming ? hint(coming[1], "button") : ""} style="--c:${SUN_DOT}" data-i="${i}"${className ? ` class="${className}"` : ""}${i === at ? ' aria-current="true"' : ""}><span class="col">${x === null ? "" : `<i style="--v:${h(x).toFixed(1)}%"></i>`}</span><span class="date">${i + 1}</span></li>`;
+    const estDot = i === last && est !== null ? `<i class="est" style="--v:${h(est).toFixed(1)}%"></i>` : "";
+    return `<li ${day ? hint(name(day, x), "button") : coming ? hint(coming[1], "button") : ""} style="--c:${SUN_DOT}" data-i="${i}"${className ? ` class="${className}"` : ""}${i === at ? ' aria-current="true"' : ""}><span class="col">${x === null ? "" : `${estDot}<i style="--v:${h(x).toFixed(1)}%"></i>`}</span><span class="date">${i + 1}</span></li>`;
   }).join("");
   const pickedLines = [...list.map((day, i) => line(day, v(day), `<b>${cap(live && i === last ? lines.shared.todaySoFar : say(lines.shared.onDate, { date: format.date(new Date(day.date)) }))}</b>`)), ...ahead.map((a) => a[2])];
   return `<div class="dayline">

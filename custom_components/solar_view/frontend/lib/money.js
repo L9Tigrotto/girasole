@@ -131,6 +131,7 @@ function bandRuns(now, clock, type) {
 
 // This month's money still to come, from the outlook (see lookAhead): each whole day after today in this month
 // as { date, back, cost } (back: saved, plus earned while export is on), up to the first a price leaves unknown;
+// `backToday`: what the rest of today should bring back (null when unknown);
 // `rest`, `cost` and `back`: what the rest of the month should add to its net, grid cost and savings once those
 // days reach its last day (else null).
 // null without an outlook that has them (none with weather alone: it has no house use).
@@ -145,9 +146,9 @@ function moneyAhead(data) {
   }
   const r = o.restToday, back = sumKnown([r.saved, sends ? r.earned : 0]), cost = r.cost ?? null;
   const reach = days.length ? new Date(days.at(-1).date).getUTCDate() : data.monthDays?.length;
-  if (reach !== daysIn(key) || back === null || cost === null) return { days, rest: null, cost: null, back: null };
+  if (reach !== daysIn(key) || back === null || cost === null) return { days, backToday: back, rest: null, cost: null, back: null };
   const sum = (k) => days.reduce((s, d) => s + d[k], 0);
-  return { days, rest: back - cost + sum("back") - sum("cost"), cost: cost + sum("cost"), back: back + sum("back") };
+  return { days, backToday: back, rest: back - cost + sum("back") - sum("cost"), cost: cost + sum("cost"), back: back + sum("back") };
 }
 // Months until `owed` is back: each coming month brings what the same calendar month brought when last on
 // record (the latest January for every coming January, years ahead too), or, while that month has not been

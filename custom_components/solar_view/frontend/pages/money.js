@@ -74,7 +74,7 @@ function moneyView({ data, now, clock, pick }, payback = paybackView(data, now, 
     return { date: d.date, none: d.none, back: d.none ? null : sumKnown([own("saved"), onRecord.earned(d)]), cost: d.none ? null : own("cost") };
   });
   const recent = (anyPrice || stat(data.monthDays ?? []) || Object.keys(billed).length > 0) && days.some((d) => d.back !== null || d.cost !== null)
-    ? { key: data.monthKey, days, coming: coming?.days ?? [], at: pick?.recent } : null;
+    ? { key: data.monthKey, days, coming: coming?.days ?? [], today: coming?.backToday != null && days.at(-1)?.back != null ? days.at(-1).back + coming.backToday : null, at: pick?.recent } : null;
   // The month's end is drawn as a faded bar: behind this month's net, or behind its cost or savings.
   const ghost = !!month && ((month.months[key].net !== null && end.net !== null) || (!!month.picked && (month.picked.endCost > 0 || month.picked.endBack > 0)));
   return { empty: !month && !payback && !recent && !prices, payback, sends: data.sends, recent, prices, month,
@@ -151,7 +151,7 @@ function recentCard(v, sign, lines, format) {
   };
   return `<section class="card recent" data-pick="recent">
       <h2><span>${lines.money.returnsTitle}</span> <span class="num">${sign}</span></h2>${helpButton(lines, "recent")}
-      ${dayLine(lines, format, v.key, v.days, (x) => x.back, (x, n) => `${format.date(new Date(x.date))}: ${n === null ? (x.none ? lines.shared.noData : lines.shared.noPrice) : format.money(n)}`, day, v.at, { ahead })}
+      ${dayLine(lines, format, v.key, v.days, (x) => x.back, (x, n) => `${format.date(new Date(x.date))}: ${n === null ? (x.none ? lines.shared.noData : lines.shared.noPrice) : format.money(n)}`, day, v.at, { ahead, today: v.today })}
     </section>`;
 }
 

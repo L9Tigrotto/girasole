@@ -316,8 +316,8 @@ function monthAhead(data) {
   });
   const cut = all.indexOf(null), days = cut < 0 ? all : all.slice(0, cut);
   if (sensor && !days.length && list.length < n) return null;
-  const soFar = sumKnown(list.map((d) => (d.none ? null : d.solarKwh))), rest = a?.left?.sun?.[1];
-  return { days, end: soFar === null || cut >= 0 || !Number.isFinite(rest) ? null : soFar + rest + days.reduce((s, d) => s + d.kwh, 0) };
+  const soFar = sumKnown(list.map((d) => (d.none ? null : d.solarKwh))), rest = a?.left?.sun?.[1], todaySoFar = list.at(-1).none ? null : list.at(-1).solarKwh;
+  return { days, today: Number.isFinite(todaySoFar) && Number.isFinite(rest) ? todaySoFar + rest : null, end:soFar === null || cut >= 0 || !Number.isFinite(rest) ? null : soFar + rest + days.reduce((s, d) => s + d.kwh, 0) };
 }
 // What the sun made each of the 12 months (`totals`: the days on record, null with none) and how many of its days
 // are not on record (`missing`, the month then marked as partial), the picked month (this one at first) with its
@@ -329,7 +329,7 @@ function productionView(data, pick, coming) {
   const total = (k) => { const s = daysOf(k).map((d) => (d.none ? null : d.solarKwh)).filter(Number.isFinite); return s.length ? s.reduce((a, x) => a + x, 0) : null; };
   const missing = (k) => daysOf(k).reduce((n, d) => n + (d.none ? 1 : 0) + (d.missing ?? 0), 0);
   return { cur: currentMonth, at, totals: Object.fromEntries(yearKeys(currentMonth).map((k) => [k, total(k)])), missing: Object.fromEntries(yearKeys(currentMonth).map((k) => [k, missing(k)])), days: daysOf(at),
-    end: coming?.end ?? null, ahead: at === currentMonth && coming ? coming.days : [], pick: pick?.daily, sends: !!data.sends };
+    end: coming?.end ?? null, ahead: at === currentMonth && coming ? coming.days : [], today: at === currentMonth ? coming?.today ?? null : null, pick: pick?.daily, sends: !!data.sends };
 }
 // Production: the 12 months as bars (see monthPicker), the picked month's total under them, then its days (see
 // dayLine). This month's days to come are dashed on, and its bar and total say where it should end.
@@ -353,7 +353,7 @@ function productionCard(v, lines, format) {
         at === currentMonth && end !== null ? [lines.energy.monthEndEstimate, say(lines.energy.monthEndAbout, { energy: kwh(end) }), "--sun", false, true] : null])}</div>
       <h3 class="chart-title"><span>${lines.energy.dailyProduction}</span> <span class="num">${cap(format.monthYear(at))}</span></h3>
       ${dayLine(lines, format, at, v.days, (d) => (d.none ? null : d.solarKwh),
-        (d, n) => (n === null ? `${format.date(new Date(d.date))}: ${lines.shared.noData}` : say(lines.energy.hintDayProduction, { date: format.date(new Date(d.date)), energy: format.kwh(n) })), (d, n, lead) => picked(lines, format, d, lead, v.sends), v.pick, { live: at === currentMonth, ahead })}
+        (d, n) => (n === null ? `${format.date(new Date(d.date))}: ${lines.shared.noData}` : say(lines.energy.hintDayProduction, { date: format.date(new Date(d.date)), energy: format.kwh(n) })), (d, n, lead) => picked(lines, format, d, lead, v.sends), v.pick, { live: at === currentMonth, ahead, today: v.today })}
     </section>`;
 }
 // A picked day's figures, `lead` over them (see dayLine): what the sun made, the house used and the grid
