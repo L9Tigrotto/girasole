@@ -36,7 +36,7 @@ The integration itself, in `custom_components/girasole/`:
 | `coordinator.py`, `forecast.py`, `energy.py` | The hourly forecast: Open-Meteo's weather, the roof profile, the Energy settings' Solar Forecast. |
 | `sensor.py` | `sensor.girasole_forecast` and `sensor.girasole_bills`. |
 | `bills.py`, `pun.py` | Bill prices (the action and `bill_reader.py`) and the PUN estimate from GME. |
-| `brand/` | The icon Home Assistant and the Marketplace show: `icon.svg` is the source, `icon.png` (256 px) and `icon@2x.png` (512 px) are rendered from it with Chrome (`--headless --screenshot --window-size=256,256 --default-background-color=00000000`). `docs/social-preview.html` makes the repository's social preview the same way, at 1280 x 640. |
+| `brand/` | The icon Home Assistant and the Marketplace show: `icon.svg` is the source, `icon.png` (256 px) and `icon@2x.png` (512 px) are rendered from it with Chrome (`--headless=new --screenshot --window-size=512,512 --default-background-color=00000000`, with `--force-device-scale-factor=0.5` for the 256 px one: a headless window narrower than about 500 px lays the page out wider and cuts the icon). `docs/social-preview.html` makes the repository's social preview the same way, at 1280 x 640. |
 | `tests/` (repository root) | The Python tests, run with `pytest`. |
 
 Outside `custom_components/`:
