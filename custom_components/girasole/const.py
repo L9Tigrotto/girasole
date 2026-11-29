@@ -1,0 +1,19 @@
+"""Names shared by the girasole files."""
+DOMAIN = "girasole"
+CONF_CHARGE_SENSOR = "soc_entity"              # battery state of charge sensor, optional
+CONF_EXPORT_LIMIT = "export_limit_kw"  # empty: unlimited, 0: no export
+CONF_MODEL = "weather_model"         # Open-Meteo model name, options only
+STAT_ID = f"{DOMAIN}:sun_forecast"   # the day-ahead sun forecast, kept as long-term statistics
+STALE_AFTER_HOURS = 12               # last good weather is reused this long, then a repair issue opens
+ISSUE_WEATHER = "no_weather"         # repair issue: Open-Meteo silent past STALE_AFTER_HOURS
+ISSUE_PICK = "not_picked"            # repair issue: the Energy settings' solar forecast is not Girasole alone
+PANEL_URL = "girasole"               # the sidebar path of the page
+FILES_URL = "/girasole"              # where frontend/ is served
+ELEMENT = "girasole-panel"           # the page's element name (custom elements need a hyphen)
+CONFIG_FILE = "girasole.yaml"        # the page's options, in the config folder
+BILLS_STORE = f"{DOMAIN}.bills"      # each month's bill figures, set through SERVICE_PRICES
+SERVICE_PRICES = "set_month_prices"  # the action that stores a finished month's bill prices
+CONF_PUN = "pun_estimate"            # months without a bill estimated from the PUN Index GME, options only
+PUN_STORE = f"{DOMAIN}.pun"          # the PUN's band means of each month an estimate needs
+BILLS_DIR = "girasole_bills"         # bill PDFs to read, in the config folder; there or not is the switch
+FILES_STORE = f"{DOMAIN}.files"      # the SHA-256 of each bill PDF read, with its file name

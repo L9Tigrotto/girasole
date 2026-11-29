@@ -1,4 +1,4 @@
-# ha-solar-view
+# Girasole
 
 Your solar system in plain words, as a page in Home Assistant.
 
@@ -22,9 +22,9 @@ On a phone, one page at a time:
 
 ## Quick start
 
-1. Settings, Marketplace, **Add from link**: add `https://github.com/L9Tigrotto/ha-solar-view` (type **Integration**), install **Solar view** and restart Home Assistant. Before 2026.11, add it in HACS as a custom repository of type **Integration**.
-2. Settings, Devices & services, Add integration, **Solar view**. The page appears in the sidebar.
-3. Settings, Dashboards, Energy: set the solar panels' forecast to **Solar view**, and to nothing else.
+1. Settings, Marketplace, **Add from link**: add `https://github.com/L9Tigrotto/girasole` (type **Integration**), install **Girasole** and restart Home Assistant. Before 2026.11, add it in HACS as a custom repository of type **Integration**.
+2. Settings, Devices & services, Add integration, **Girasole**. The page appears in the sidebar.
+3. Settings, Dashboards, Energy: set the solar panels' forecast to **Girasole**, and to nothing else.
 
 You need the Energy dashboard set up with a power sensor for the solar panels. A grid power sensor, a battery, prices and a solar forecast are optional: each turns on more of the page. Options, install by hand, a FAQ and troubleshooting are in the [setup guide](docs/setup.md).
 
@@ -39,4 +39,4 @@ Translations other than Italian were not checked by a native speaker. Correction
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Accent colours from [Catppuccin](https://github.com/catppuccin/catppuccin). Icons from [Lucide](https://lucide.dev) (ISC and MIT, notices at the end of `custom_components/solar_view/frontend/solar-view.js`).
+MIT, see [LICENSE](LICENSE). Accent colours from [Catppuccin](https://github.com/catppuccin/catppuccin). Icons from [Lucide](https://lucide.dev) (ISC and MIT, notices at the end of `custom_components/girasole/frontend/girasole.js`).

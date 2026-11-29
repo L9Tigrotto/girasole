@@ -9,22 +9,29 @@ This guide is for the person who installs the page. The people who read it need 
   - a grid connection with its power sensor;
   - a battery with its power sensor, its state of charge and its capacity;
   - a price on the grid connection, for the Money page;
-  - Solar view picked as the solar panels' forecast in the Energy settings (step 4 below), for the coming days and the "wait" advice.
+  - Girasole picked as the solar panels' forecast in the Energy settings (step 4 below), for the coming days and the "wait" advice.
 - Optional: the Marketplace (Settings, Marketplace, built into Home Assistant 2026.11 and later) or, on older versions, [HACS](https://hacs.xyz), to install and update in a few clicks. Without either, copy the folder by hand.
 
 Developed and tested on Home Assistant 2026.11.2. Power sensors in the Energy settings are a fairly recent addition. On an older version, name the sensors yourself under [`sensors`](#sensors).
 
 ## Install from the Marketplace
 
-1. Settings, Marketplace, **Add from link** (top right). Enter `https://github.com/L9Tigrotto/ha-solar-view` and select **Add**. If it asks for the type, pick **Integration**. A repository added from a link needs a GitHub connection: the Marketplace asks for it the first time.
-2. Open **Solar view** in the Marketplace and install it. Restart Home Assistant when it asks.
-3. Settings, Devices & services, Add integration, **Solar view**. "Solar view" appears in the sidebar.
-4. Settings, Dashboards, Energy: set the solar panels' forecast to **Solar view**, and to nothing else (another forecast beside it counts the sun twice). Until then, Settings, Repairs shows "Solar view: pick it as the solar forecast".
-5. Optional: put your options in `config/solar_view.yaml` (see [Options](#options)).
+1. Settings, Marketplace, **Add from link** (top right). Enter `https://github.com/L9Tigrotto/girasole` and select **Add**. If it asks for the type, pick **Integration**. A repository added from a link needs a GitHub connection: the Marketplace asks for it the first time.
+2. Open **Girasole** in the Marketplace and install it. Restart Home Assistant when it asks.
+3. Settings, Devices & services, Add integration, **Girasole**. "Girasole" appears in the sidebar.
+4. Settings, Dashboards, Energy: set the solar panels' forecast to **Girasole**, and to nothing else (another forecast beside it counts the sun twice). Until then, Settings, Repairs shows "Girasole: pick it as the solar forecast".
+5. Optional: put your options in `config/girasole.yaml` (see [Options](#options)).
 
-**On Home Assistant 2026.10 or older,** use HACS for steps 1 and 2: its three dots menu, **Custom repositories**, add the same address with the type **Integration**, then download **Solar view** and restart.
+**On Home Assistant 2026.10 or older,** use HACS for steps 1 and 2: its three dots menu, **Custom repositories**, add the same address with the type **Integration**, then download **Girasole** and restart.
 
 **Updating:** new versions show up in Settings, Updates. Install the update and restart Home Assistant. On a phone, if the old page stays, close the app fully and open it again.
+
+**Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. Install it beside the old one, then:
+
+1. In the config folder, rename `solar_view.yaml` to `girasole.yaml` and the `solar_view_bills` folder to `girasole_bills`.
+2. Add the Girasole integration (step 3). On its first start it copies Solar view's stored bill prices, PUN means and list of read bills.
+3. Settings, Devices & services: delete the Solar view entry. Then remove Solar view in the Marketplace and restart Home Assistant.
+4. In the Energy settings, set the solar panels' forecast to Girasole (step 4). The forecast history in the Energy dashboard starts again, and each device asks for its page settings (language, clock, what to show) again.
 
 **Coming from the old Dashboard install?** Earlier versions were a Dashboard with a `panel_custom` block in `configuration.yaml`. The address cannot be added as an Integration while it is still listed as a Dashboard, so:
 
@@ -37,14 +44,14 @@ The last Dashboard version stays available as the tag `dashboard-final`.
 
 ## Install by hand
 
-1. Copy the `custom_components/solar_view` folder of this repository into `config/custom_components/`.
-2. Restart Home Assistant, then add the **Solar view** integration and pick it as the solar forecast, as in steps 3 and 4 above.
+1. Copy the `custom_components/girasole` folder of this repository into `config/custom_components/`.
+2. Restart Home Assistant, then add the **Girasole** integration and pick it as the solar forecast, as in steps 3 and 4 above.
 
 **Updating:** replace the folder and restart Home Assistant.
 
 ## Every change needs a reload
 
-The integration reads `config/solar_view.yaml` when it loads. A change in the Options dialog reloads it by itself, which reads the file again. After **every** change to the file, reload the integration (Settings, Devices & services, Solar view, the three dots on its entry, Reload) or restart Home Assistant, then reload the page. Clearing the app's cache is not enough.
+The integration reads `config/girasole.yaml` when it loads. A change in the Options dialog reloads it by itself, which reads the file again. After **every** change to the file, reload the integration (Settings, Devices & services, Girasole, the three dots on its entry, Reload) or restart Home Assistant, then reload the page. Clearing the app's cache is not enough.
 
 ## What shows, and what it needs
 
@@ -71,7 +78,7 @@ The page can look ahead at four levels. Without a `level` key it picks the highe
 - **`none`**: no predictions. The page shows what happened and what happens now.
 - **`usual_days`**: the page learns your usual day from the last 14 days: how much the house uses and how much sun there is, hour by hour. It needs 3 days on record. Until then, Now says how many days are left.
 - **`usual_days_weather`**: the usual day, with the sun of the solar forecast in your Energy settings. This is the usual level for a home with a solar forecast.
-- **`weather`**: it reads the forecast sensor `sensor.solar_view_forecast`, which the Solar view integration writes (installed from this repository, see above), and takes only its sun and sky.
+- **`weather`**: it reads the forecast sensor `sensor.girasole_forecast`, which the Girasole integration writes (installed from this repository, see above), and takes only its sun and sky.
 
 A level without its data steps down to the next one that has it, and says so once in the browser console. For example, `usual_days_weather` without a solar forecast works as `usual_days`. The Setup check in the gear shows the level asked for and the level in use. The full table of what each level shows is in [How it works](how-it-works.md#prediction-levels).
 
@@ -79,7 +86,7 @@ A level without its data steps down to the next one that has it, and says so onc
 
 ### In the dialog, or in the file
 
-Most settings can be set in Home Assistant: Settings, Devices and services, Solar view, Configure. The dialog is a menu of sections:
+Most settings can be set in Home Assistant: Settings, Devices and services, Girasole, Configure. The dialog is a menu of sections:
 
 | Section | Settings |
 |---|---|
@@ -92,9 +99,9 @@ Most settings can be set in Home Assistant: Settings, Devices and services, Sola
 
 A section saves when you press Submit, and the integration reloads: no restart. An empty field is a setting not set, so its default applies. A bad value (a date that is not real, hours that are not hours) is refused in the dialog.
 
-The export limit is the `export_max_kw` of the table below: set it in the dialog, not in the file. If `solar_view.yaml` also gives `export_max_kw` with another value, the file's is used and Home Assistant's log says so.
+The export limit is the `export_max_kw` of the table below: set it in the dialog, not in the file. If `girasole.yaml` also gives `export_max_kw` with another value, the file's is used and Home Assistant's log says so.
 
-**The file wins.** A key in `solar_view.yaml`, at the top or in any group, overrides the dialog's value for that key, so a file you already have keeps working as it is. Sensor names under `sensors` are compared one by one. A machine written in the file (even `washer: false`) overrides the dialog's machine of that type.
+**The file wins.** A key in `girasole.yaml`, at the top or in any group, overrides the dialog's value for that key, so a file you already have keeps working as it is. Sensor names under `sensors` are compared one by one. A machine written in the file (even `washer: false`) overrides the dialog's machine of that type.
 
 Only these stay in the file, as a dialog cannot hold them: `tariff` (the bands, see [Time bands](#time-bands)), `advice` and `advice_replace`, and the `sensors` names for the Energy settings (solar, battery and grid power and the rest, see [Names under sensors](#names-under-sensors)). A change to the file still needs a [reload](#every-change-needs-a-reload).
 
@@ -102,11 +109,11 @@ The tables below describe each setting. They apply to the file and to the dialog
 
 ### In the file
 
-Everything is optional. It goes in `config/solar_view.yaml`, in groups. The groups only keep things tidy: every key works in any group, or at the top with no group. A key the page does not know, or a value it cannot read, is ignored and named once in the browser console, and in the Setup check's "Options not used" row. Remember the [reload](#every-change-needs-a-reload).
+Everything is optional. It goes in `config/girasole.yaml`, in groups. The groups only keep things tidy: every key works in any group, or at the top with no group. A key the page does not know, or a value it cannot read, is ignored and named once in the browser console, and in the Setup check's "Options not used" row. Remember the [reload](#every-change-needs-a-reload).
 
 The options reach the browser of every user who can open Home Assistant, admins or not, so a `!secret` among them is readable there.
 
-`solar_view.yaml` holds the groups, starting at the left margin.
+`girasole.yaml` holds the groups, starting at the left margin.
 
 ### Plant
 
@@ -233,10 +240,10 @@ template:
 
 ### Bill prices
 
-This needs the Solar view integration (the action and the bills sensor are its own). Once a bill has come, give its figures for each month it covers, and Money prices that month as the bill does. Call the action `solar_view.set_month_prices` (Developer tools, Actions, or from an automation):
+This needs the Girasole integration (the action and the bills sensor are its own). Once a bill has come, give its figures for each month it covers, and Money prices that month as the bill does. Call the action `girasole.set_month_prices` (Developer tools, Actions, or from an automation):
 
 ```yaml
-action: solar_view.set_month_prices
+action: girasole.set_month_prices
 data:
   month: "2026-09"
   f1: 0.3512
@@ -251,7 +258,7 @@ data:
 | `f1`, `f2`, `f3`, `f23` | What one more kWh cost in that band, with every per-kWh charge, excise and VAT included. Give `f1`, `f2` and `f3`; or `f1` and `f23`; or `f1` alone for a single price. |
 | `fixed` | The month's fixed part with VAT: fixed fee, power fee and commercialisation. Half of a two-month bill's. Leave out TV licence, adjustments for earlier months and one-off charges. May be below 0. |
 
-Calling again for a month replaces it; `month` alone removes it. The integration prices each hour of the month at its band's price, the grid energy bought and the house's own energy alike, and `sensor.solar_view_bills` lists every month with its prices, fixed part and money. Month balance and payback then use those figures, and the month's `fixed` replaces `bill_fixed` for that month.
+Calling again for a month replaces it; `month` alone removes it. The integration prices each hour of the month at its band's price, the grid energy bought and the house's own energy alike, and `sensor.girasole_bills` lists every month with its prices, fixed part and money. Month balance and payback then use those figures, and the month's `fixed` replaces `bill_fixed` for that month.
 
 - Home Assistant's meter can differ from the distributor's by a few percent, so the cost does not match the bill to the cent.
 - A month with fewer than 95 % of its hours on record keeps the statistics' figure.
@@ -259,30 +266,30 @@ Calling again for a month replaces it; `month` alone removes it. The integration
 
 #### Reading the bills
 
-Instead of typing the figures, copy each bill's PDF into a `solar_view_bills` folder in the config folder (`config/solar_view_bills/`, beside `configuration.yaml`). The integration reads the folder on start and at a quarter past each hour, and stores every month a bill covers as the action would. The folder is the switch: without it nothing is read. A folder made while Home Assistant runs is read at the next quarter past.
+Instead of typing the figures, copy each bill's PDF into a `girasole_bills` folder in the config folder (`config/girasole_bills/`, beside `configuration.yaml`). The integration reads the folder on start and at a quarter past each hour, and stores every month a bill covers as the action would. The folder is the switch: without it nothing is read. A folder made while Home Assistant runs is read at the next quarter past.
 
-Every supplier lays its bill out differently, so no reader ships with Solar view: you write your own and put it in that folder as `bill_reader.py`. It must define one function:
+Every supplier lays its bill out differently, so no reader ships with Girasole: you write your own and put it in that folder as `bill_reader.py`. It must define one function:
 
 ```python
 def bill_months(path):  # path: pathlib.Path of one bill PDF
     return {"2026-09": {"f1": 0.31, "f2": 0.35, "f3": 0.31, "fixed": 10.89}}  # the months the bill covers
 ```
 
-Each month gives its band prices per kWh with every per-kWh charge, excise and VAT in (`f1`, `f2` and `f3`; or `f1` and `f23`; or `f1` alone), and `fixed`, the month's fixed fees with VAT, as in the table above (no TV licence, adjustments for earlier months or one-off charges). Read the PDF with whatever library you like, such as `pypdf`, and list it at the top of the file as `REQUIREMENTS = ["pypdf==7.1.1"]` (pip specs, as in an integration's manifest). Solar view reads that line without running the file and has Home Assistant install what is missing before it loads the reader, so a package an update drops comes back by itself. Without a `bill_reader.py`, the PDFs are ignored and the log says so once.
+Each month gives its band prices per kWh with every per-kWh charge, excise and VAT in (`f1`, `f2` and `f3`; or `f1` and `f23`; or `f1` alone), and `fixed`, the month's fixed fees with VAT, as in the table above (no TV licence, adjustments for earlier months or one-off charges). Read the PDF with whatever library you like, such as `pypdf`, and list it at the top of the file as `REQUIREMENTS = ["pypdf==7.1.1"]` (pip specs, as in an integration's manifest). Girasole reads that line without running the file and has Home Assistant install what is missing before it loads the reader, so a package an update drops comes back by itself. Without a `bill_reader.py`, the PDFs are ignored and the log says so once.
 
-Home Assistant runs `bill_reader.py` as Python with its own rights. Anyone who can write to `solar_view_bills/` (a network share you drop PDFs into, say) can change it and run any code in Home Assistant, so share that folder only with people you would give admin access to.
+Home Assistant runs `bill_reader.py` as Python with its own rights. Anyone who can write to `girasole_bills/` (a network share you drop PDFs into, say) can change it and run any code in Home Assistant, so share that folder only with people you would give admin access to.
 - Each file is read once, known by its bytes. A copy of the same file under another name (`bill(1).pdf`) is skipped, and a month you later fix or remove with the action stays as you left it. The same bill downloaded again usually has other bytes: it is read again and replaces its months.
-- A file that could not be read is not tried again. To read it again, change it (download it anew) or remove it and the file `.storage/solar_view.files`.
+- A file that could not be read is not tried again. To read it again, change it (download it anew) or remove it and the file `.storage/girasole.files`.
 - Two bills with the same month: the one read last wins (two read together: the later by name). A correction copied in after its original replaces it; copy an original in after its correction and the original wins.
 - The log says `read bill <file>: <months>` for each bill, which month a bill replaced, and a warning for a file it could not read or with no month in it.
 
-If your config folder is in git, add `solar_view_bills/` to its `.gitignore`: bills hold your name, address and supply codes.
+If your config folder is in git, add `girasole_bills/` to its `.gitignore`: bills hold your name, address and supply codes.
 
 #### Months without a bill (Italy, PUN Index GME)
 
-For a contract priced on the PUN Index GME by band (such as Servizio a Tutele Graduali), turn on "Estimate months without a bill from the PUN Index GME (Italy)" in the integration's options (Settings, Devices and services, Solar view, Configure, Weather and forecast). Every month after your first bill that has no bill of its own, this month included, is then estimated from the last bill before it: each band's price moves by 1.21 times what the PUN Index moved in that band since the billed month (1.10 for grid losses, 1.10 for VAT), and the fixed part stays the bill's. The bill's other per-kWh charges are taken as they were, so an estimate can be a cent or two off.
+For a contract priced on the PUN Index GME by band (such as Servizio a Tutele Graduali), turn on "Estimate months without a bill from the PUN Index GME (Italy)" in the integration's options (Settings, Devices and services, Girasole, Configure, Weather and forecast). Every month after your first bill that has no bill of its own, this month included, is then estimated from the last bill before it: each band's price moves by 1.21 times what the PUN Index moved in that band since the billed month (1.10 for grid losses, 1.10 for VAT), and the fixed part stays the bill's. The bill's other per-kWh charges are taken as they were, so an estimate can be a cent or two off.
 
-The integration downloads each month's hourly PUN from GME once (this month's once a day) and prices this month again at a quarter past each hour. Daily returns, the Prices card's bands, the advice and the days ahead use this month's estimated prices; `sensor.solar_view_bills` marks estimated months with `estimate: true`. Once the bill comes, give its figures as above and they replace the estimate. A month that starts on a weekend or a holiday has no F1 hour yet, so it stays unestimated until its first working day.
+The integration downloads each month's hourly PUN from GME once (this month's once a day) and prices this month again at a quarter past each hour. Daily returns, the Prices card's bands, the advice and the days ahead use this month's estimated prices; `sensor.girasole_bills` marks estimated months with `estimate: true`. Once the bill comes, give its figures as above and they replace the estimate. A month that starts on a weekend or a holiday has no F1 hour yet, so it stays unestimated until its first working day.
 
 ### Time bands
 
@@ -338,7 +345,7 @@ Rules:
 - **The page works by whole hours.** An hour belongs to the band that covers its half past minute, so `00:30-07:30` holds the hours from 00:00 to 06:00, and `"23:00-7:00"` the hours from 23:00 to 06:00.
 - **Holidays count as Sundays.** `holidays` is a list of dates, `MM-DD` for every year or `YYYY-MM-DD` for one day, and may include `italy` (Italy's national holidays and Easter Monday). No other country's calendar is built in.
 
-With bands of your own, `sensor.solar_view_bills` (the Italian bill and PUN prices, by F1, F2, F3) is not used for the bands: the prices come from `price` or `sensor`.
+With bands of your own, `sensor.girasole_bills` (the Italian bill and PUN prices, by F1, F2, F3) is not used for the bands: the prices come from `price` or `sensor`.
 
 ## Names under sensors
 
@@ -432,7 +439,7 @@ Every user sees the same pages, in the language and time format of their profile
 | "Let's set up the solar panels" | The Energy settings have no solar power sensor, or a named sensor does not exist. Admin users also see the names of the missing sensors, and without a solar power sensor the `sensors: solar_power` line for an older Home Assistant. |
 | "Inverter not reachable" on Now | Every sensor of one kind (solar, battery or grid power, or the charge) exists but has no value. Energy and Money still show what is on record. It clears by itself. |
 | "Last update: 14:05" under the headline | No live sensor has been updated for 20 minutes. The inverter or its integration may be frozen. |
-| A part of the page is missing | Open the gear's Setup check (admins): a part that is off says what to set, and "Options not used" names a misspelt key or a value it could not read. The browser console has the same, in lines that start with `solar-view`. |
+| A part of the page is missing | Open the gear's Setup check (admins): a part that is off says what to set, and "Options not used" names a misspelt key or a value it could not read. The browser console has the same, in lines that start with `girasole`. |
 | A grey loading skeleton that stays | Home Assistant is still starting, or the statistics have not answered. |
 | The old page after an update | Restart Home Assistant. On a phone, close the app fully and open it again. |
 
@@ -440,16 +447,16 @@ Every user sees the same pages, in the language and time format of their profile
 
 - Statistics reach back only to when Home Assistant started to record a sensor. To see earlier years, import the history (most inverter apps export a CSV) into the same sensors' long-term statistics, for example with the Import Statistics integration from HACS. The imported running total must meet the first value Home Assistant recorded, or that day shows a huge spike.
 - Today's totals come from the 5 minute statistics and can lag a few minutes.
-- More panels on the same sensors are not noticed at once. The usual day catches up over `usual_days` days, and the Solar view forecast within 14, as it learns the roof from the last 14 days. Raise `system_cost` by what the extension cost.
+- More panels on the same sensors are not noticed at once. The usual day catches up over `usual_days` days, and the Girasole forecast within 14, as it learns the roof from the last 14 days. Raise `system_cost` by what the extension cost.
 - "Enough until" knows the usual day, not today's plans. Weekdays and weekends share one usual day.
 - A house with neither a battery nor a grid power sensor reads "using energy from the panels" at night.
-- The thresholds behind the advice (for example 1000 W of spare sun) are constants in `custom_components/solar_view/frontend/lib/advice.js`, not options.
+- The thresholds behind the advice (for example 1000 W of spare sun) are constants in `custom_components/girasole/frontend/lib/advice.js`, not options.
 - Tested in desktop browsers and in the Android companion app. Not tested on iOS.
 
 ## Privacy
 
-The page talks only to your own Home Assistant. It keeps four things in the browser's `localStorage`: the last numbers it showed (`solar-view-last`, so the loading skeleton has the right shape), the display switches (`solar-view-show`), and the language and the clock picked in the gear (`solar-view-language`, `solar-view-clock`). They never leave the device.
+The page talks only to your own Home Assistant. It keeps four things in the browser's `localStorage`: the last numbers it showed (`girasole-last`, so the loading skeleton has the right shape), the display switches (`girasole-show`), and the language and the clock picked in the gear (`girasole-language`, `girasole-clock`). They never leave the device.
 
 The integration sends no household or energy data anywhere. Once an hour it asks Open-Meteo for the weather at the latitude and longitude in its options. With the PUN estimate on, it downloads GME's public PUN prices (see [Months without a bill](#months-without-a-bill-italy-pun-index-gme)).
 
-The files are served without login, under `/solar_view/`. They hold code only, never your data. Do not put secrets in them.
+The files are served without login, under `/girasole/`. They hold code only, never your data. Do not put secrets in them.

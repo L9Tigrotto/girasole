@@ -1,14 +1,14 @@
 # Development
 
-There is no build step. The files in `custom_components/solar_view/frontend/` are what Home Assistant loads: the `solar_view` integration serves that folder and adds the page to the sidebar.
+There is no build step. The files in `custom_components/girasole/frontend/` are what Home Assistant loads: the `girasole` integration serves that folder and adds the page to the sidebar.
 
 ## Files
 
-`custom_components/solar_view/frontend/` (here `frontend/`) holds `solar-view.js` and three folders: `lib/`, `pages/` and `strings/`.
+`custom_components/girasole/frontend/` (here `frontend/`) holds `girasole.js` and three folders: `lib/`, `pages/` and `strings/`.
 
 | File | What is in it |
 |---|---|
-| `solar-view.js` | The custom element: loading, the render, focus and hints. It loads every other file with its own `?v=`. |
+| `girasole.js` | The custom element: loading, the render, focus and hints. It loads every other file with its own `?v=`. |
 | `lib/core.js` | Time, number and text helpers shared by all. |
 | `lib/format.js` | Numbers, money, times and dates as the page writes them. |
 | `lib/config.js` | The panel's `config:` and the Energy settings, read and checked (`readConfig`); the setup check. |
@@ -25,16 +25,16 @@ There is no build step. The files in `custom_components/solar_view/frontend/` ar
 | `strings/en.js` | Every English text, in sections by page: `lines.tabs`, `shared`, `now` (with `now.advice`), `energy`, `money`, `help`, `gear`, `setup`. Also the fallback: any line another language lacks reads in English. |
 | `strings/it.js`, `strings/es.js`, ... | Every text of one language, loaded the first time it is on screen. |
 
-The integration itself, in `custom_components/solar_view/`:
+The integration itself, in `custom_components/girasole/`:
 
 | File | What is in it |
 |---|---|
 | `__init__.py` | Setup, the panel and the `set_month_prices` action. |
 | `config_flow.py`, `translations/` | The setup and the Options dialog, and their texts. |
-| `settings.py` | The page settings of the Options dialog, checked and merged with `solar_view.yaml`. |
+| `settings.py` | The page settings of the Options dialog, checked and merged with `girasole.yaml`. |
 | `panel.py` | Serves `frontend/` and registers the sidebar panel. |
 | `coordinator.py`, `forecast.py`, `energy.py` | The hourly forecast: Open-Meteo's weather, the roof profile, the Energy settings' Solar Forecast. |
-| `sensor.py` | `sensor.solar_view_forecast` and `sensor.solar_view_bills`. |
+| `sensor.py` | `sensor.girasole_forecast` and `sensor.girasole_bills`. |
 | `bills.py`, `pun.py` | Bill prices (the action and `bill_reader.py`) and the PUN estimate from GME. |
 | `tests/` (repository root) | The Python tests, run with `pytest`. |
 
@@ -81,7 +81,7 @@ Then open `http://127.0.0.1:3000/preview/`. Always use `/preview/?…` for a lin
 | `expanded` | A second solar meter whose rows start 2 days ago, as after adding an inverter. |
 | `batteryExpiring` | A battery installed 9 years and 7 months ago: the battery warning shows. |
 
-The forecast scenarios add a mock `sensor.solar_view_forecast`, written at the top of the present hour, so it is always fresh. The drawer leaves `sunny`, `cloudy`, `rain`, `dawn` and `dusk` out of its list: its weather list and time slider do the same.
+The forecast scenarios add a mock `sensor.girasole_forecast`, written at the top of the present hour, so it is always fresh. The drawer leaves `sunny`, `cloudy`, `rain`, `dawn` and `dusk` out of its list: its weather list and time slider do the same.
 
 ### URL parameters
 
@@ -149,25 +149,25 @@ The sweep feeds the real page about 49,000 combinations of solar, battery and gr
 
 ## Testing a local copy in Home Assistant
 
-The `solar_view` integration serves the page and puts it in the sidebar as "Solar view" (`/solar-view`), with `config/solar_view.yaml` as its options.
+The `girasole` integration serves the page and puts it in the sidebar as "Girasole" (`/girasole`), with `config/girasole.yaml` as its options.
 
-1. Copy `custom_components/solar_view/` to `config/custom_components/`.
-2. The first time: restart Home Assistant, then add the integration (Settings, Devices & services, Add integration, Solar view).
-3. After each later copy: reload the integration (Settings, Devices & services, Solar view, then the three dots on its entry row beside the gear, Reload), then reload the page. The same applies after a change to `solar_view.yaml`. When a `.py` file changed, restart Home Assistant instead: a reload does not load new Python code.
+1. Copy `custom_components/girasole/` to `config/custom_components/`.
+2. The first time: restart Home Assistant, then add the integration (Settings, Devices & services, Add integration, Girasole).
+3. After each later copy: reload the integration (Settings, Devices & services, Girasole, then the three dots on its entry row beside the gear, Reload), then reload the page. The same applies after a change to `girasole.yaml`. When a `.py` file changed, restart Home Assistant instead: a reload does not load new Python code.
 
-There is no `?v=` to raise: the panel's address carries a hash of the page's files, so a changed file reaches browsers and the phone app on the next reload. The panel defines its element as `solar-view-panel`, so it can sit beside a page installed as a HACS Dashboard, which holds `solar-view`.
+There is no `?v=` to raise: the panel's address carries a hash of the page's files, so a changed file reaches browsers and the phone app on the next reload. The panel defines its element as `girasole-panel`, so it can sit beside a page installed as a HACS Dashboard, which holds `girasole`.
 
 ## Publishing
 
 The repository has no releases, so the Marketplace (HACS before Home Assistant 2026.11) follows the latest commit on `main`. Every merge into `main` reaches every install as an update. Run the checks before merging.
 
-The page moved into `custom_components/solar_view/frontend/` on `main` on 2026-11-19. A Dashboard install looks for `dist/solar-view.js`, so it no longer updates: the tag `dashboard-final` marks its last commit. Move such an install to the Integration as the setup guide's upgrade note says.
+The page moved into the integration's `frontend/` folder on `main` on 2026-11-19. A Dashboard install looks for `dist/solar-view.js`, so it no longer updates: the tag `dashboard-final` marks its last commit. Move such an install to the Integration as the setup guide's upgrade note says.
 
 ## Adding or fixing a language
 
 Each language has its own file, `frontend/strings/xx.js`, named by the language code. To add a language, copy `strings/en.js` to the new code's file, rename its `en` key to the code, and translate it.
 
-- Every line of `en` must be there, and the language must have its own name in `LANGUAGES` (in `solar-view.js`). The gear lists it from there.
+- Every line of `en` must be there, and the language must have its own name in `LANGUAGES` (in `girasole.js`). The gear lists it from there.
 - An advice pool can have its own lines, two or more, except `now.advice.go`. That one needs the same number of lines as in `en`, in the same order, since each line names the appliance its icon shows.
 - Some lines are found by their place in the pool, so keep the same sentence at the same index as in `en`: the lines about big loads in `low` and `empty` (`LOAD_LINES` in `lib/advice.js`), and the lines that name a washer, dryer or dishwasher in `go`, `later` and `wait` (`MACHINE_LINES`).
 - `{date}` must stay the first placeholder of a line that has it: the page finds the date there to make it bold (`boldDate` in `lib/draw.js`).

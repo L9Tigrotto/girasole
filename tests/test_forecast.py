@@ -1,4 +1,4 @@
-"""forecast.py: the solar_view integration's plain functions. Run: python -m pytest tests -q"""
+"""forecast.py: the girasole integration's plain functions. Run: python -m pytest tests -q"""
 import pathlib
 import sys
 from datetime import datetime, timedelta, timezone
@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "solar_view"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "girasole"))
 import forecast as f  # noqa: E402
 
 UTC, ROME = timezone.utc, ZoneInfo("Europe/Rome")
@@ -238,7 +238,7 @@ def test_pending_keeps_last_forecast_of_the_day_before_and_writes_once():
     assert out == [(utc("2026-11-17T10:00"), 2.0)] and p == {}          # written once the hour has ended
 
 
-# ---- the Energy settings' solar forecast: Solar view alone, or the sun is counted twice ----
+# ---- the Energy settings' solar forecast: Girasole alone, or the sun is counted twice ----
 @pytest.mark.parametrize("forecasts,want", [
     ([["ours"]], True),
     ([["ours"], []], True),

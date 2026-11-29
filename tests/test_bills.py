@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "solar_view"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "girasole"))
 import bills  # noqa: E402
 
 UTC, ROME = timezone.utc, ZoneInfo("Europe/Rome")

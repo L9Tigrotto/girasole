@@ -1,0 +1,13 @@
+{
+  "domain": "girasole",
+  "name": "Girasole",
+  "codeowners": ["@L9Tigrotto"],
+  "config_flow": true,
+  "dependencies": ["energy", "frontend", "http", "panel_custom", "recorder"],
+  "documentation": "https://github.com/L9Tigrotto/girasole",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/L9Tigrotto/girasole/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

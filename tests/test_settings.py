@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "solar_view"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "girasole"))
 import settings  # noqa: E402
 
 

@@ -22,7 +22,7 @@ The page asks for today's 5 minute statistics every 5 minutes. The rest (the Ene
 | `weather` | the forecast sensor | nothing | the sensor |
 | `usual_days_weather` | the Solar Forecast in the Energy settings | the usual day | the page |
 
-The forecast sensor is `sensor.solar_view_forecast`, from the `solar_view` integration in this repository. The page trusts it only while it was written less than 3 hours ago.
+The forecast sensor is `sensor.girasole_forecast`, from the `girasole` integration in this repository. The page trusts it only while it was written less than 3 hours ago.
 
 What each level shows:
 

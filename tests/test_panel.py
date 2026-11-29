@@ -1,9 +1,9 @@
-"""panel.py: the page files' hash and the solar_view.yaml reader. Run: python -m pytest tests -q"""
+"""panel.py: the page files' hash and the girasole.yaml reader. Run: python -m pytest tests -q"""
 import logging
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "solar_view"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "custom_components" / "girasole"))
 import panel  # noqa: E402
 
 
@@ -14,7 +14,7 @@ def tree(root, files):
     return root
 
 
-PAGE = {"solar-view.js": "main", "lib/core.js": "core", "strings/en.js": "en"}
+PAGE = {"girasole.js": "main", "lib/core.js": "core", "strings/en.js": "en"}
 
 
 # ---- files_hash: the panel URL's version ----
@@ -31,7 +31,7 @@ def test_hash_changes_on_a_byte(tmp_path):
 
 
 def test_hash_changes_on_rename(tmp_path):
-    renamed = {"solar-view.js": "main", "lib/core2.js": "core", "strings/en.js": "en"}
+    renamed = {"girasole.js": "main", "lib/core2.js": "core", "strings/en.js": "en"}
     a, b = tree(tmp_path / "a", PAGE), tree(tmp_path / "b", renamed)
     assert panel.files_hash(a) != panel.files_hash(b)
 
@@ -41,7 +41,7 @@ def test_hash_changes_on_new_file(tmp_path):
     assert panel.files_hash(a) != panel.files_hash(b)
 
 
-# ---- read_config: solar_view.yaml as the panel's config ----
+# ---- read_config: girasole.yaml as the panel's config ----
 def never(path):
     raise AssertionError("the loader must not be called")
 
@@ -52,29 +52,29 @@ def test_config_missing(tmp_path, caplog):
 
 
 def test_config_map(tmp_path):
-    (f := tmp_path / "solar_view.yaml").write_text("x")
+    (f := tmp_path / "girasole.yaml").write_text("x")
     assert panel.read_config(f, lambda p: {"plant": {"battery_kwh": 10}}) == {"plant": {"battery_kwh": 10}}
 
 
 def test_config_empty(tmp_path, caplog):
-    (f := tmp_path / "solar_view.yaml").write_text("")
+    (f := tmp_path / "girasole.yaml").write_text("")
     assert panel.read_config(f, lambda p: None) == {}
     assert not caplog.records
 
 
 def test_config_list(tmp_path, caplog):
-    (f := tmp_path / "solar_view.yaml").write_text("x")
+    (f := tmp_path / "girasole.yaml").write_text("x")
     with caplog.at_level(logging.WARNING):
         assert panel.read_config(f, lambda p: [1, 2]) == {}
-    assert len(caplog.records) == 1 and "solar_view.yaml" in caplog.text
+    assert len(caplog.records) == 1 and "girasole.yaml" in caplog.text
 
 
 def test_config_raises(tmp_path, caplog):
-    (f := tmp_path / "solar_view.yaml").write_text("x")
+    (f := tmp_path / "girasole.yaml").write_text("x")
 
     def bad(path):
         raise ValueError("bad")
 
     with caplog.at_level(logging.WARNING):
         assert panel.read_config(f, bad) == {}
-    assert len(caplog.records) == 1 and "bad" in caplog.text and "solar_view.yaml" in caplog.text
+    assert len(caplog.records) == 1 and "bad" in caplog.text and "girasole.yaml" in caplog.text

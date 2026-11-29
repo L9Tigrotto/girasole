@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solar view preview</title>
+<title>Girasole preview</title>
 <link rel="icon" href="data:,">
 <!-- Opened as /preview (no slash), the relative paths below would point one folder up. -->
 <script>if (!/\/(index\.html)?$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);</script>
@@ -34,11 +34,11 @@
   #dev p{margin:6px 0 0}
   #dev output[name=status]{display:block;margin:4px 0 2px;color:#cfe}
   /* This browser enlarges no text on its own: with ?text= the panel zooms (see below) and no size is divided back. */
-  solar-view{--zt:1!important;--zs:1!important}
+  girasole-panel{--zt:1!important;--zs:1!important}
 </style>
 </head>
 <body>
-<!-- Preview of the real panel (../custom_components/solar_view/frontend/solar-view.js)
+<!-- Preview of the real panel (../custom_components/girasole/frontend/girasole.js)
      driven by a fake `hass` object: states, Energy settings, statistics and forecast. The scenarios, the URL
      parameters and the drawer are listed in docs/development.md; every change in the drawer goes into the URL,
      so a link reproduces it.
@@ -49,8 +49,8 @@
   // Before the panel reads its switches. Without ?display= none are kept, so an earlier run never leaks in.
   try {
     const d = new URLSearchParams(location.search).get("display");
-    if (d === null) localStorage.removeItem("solar-view-show");
-    else localStorage.setItem("solar-view-show", JSON.stringify(Object.fromEntries(d.split(",").map((s) => s.split(":")).filter(([, v]) => v === "0").map(([k]) => [k, false]))));
+    if (d === null) localStorage.removeItem("girasole-show");
+    else localStorage.setItem("girasole-show", JSON.stringify(Object.fromEntries(d.split(",").map((s) => s.split(":")).filter(([, v]) => v === "0").map(([k]) => [k, false]))));
   } catch (e) { /* no storage: every switch on */ }
   // ?text=: the panel measures how much the browser enlarges text against a canvas (see textScale in shell.js),
   // so a canvas that measures text this much smaller makes it zoom as in an app with big text.
@@ -64,19 +64,19 @@
   <path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.2" fill="#000"/><circle cx="16" cy="12" r="2.2" fill="#000"/><circle cx="10" cy="18" r="2.2" fill="#000"/></svg></button>
 <!-- A click on the backdrop closes it too, as Escape does. -->
 <dialog id="dev" onclick="const r = this.getBoundingClientRect(); if (event.target === this && !(event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom)) this.close()"><h2>preview <button type="button" aria-label="close" onclick="dev.close()">×</button></h2><form></form></dialog>
-<solar-view></solar-view>
+<girasole-panel></girasole-panel>
 <script type="module">
-import { readConfig } from "../custom_components/solar_view/frontend/lib/config.js";
-import { STRINGS, LANGUAGES, loadLanguage } from "../custom_components/solar_view/frontend/solar-view.js";
-import { formats } from "../custom_components/solar_view/frontend/lib/format.js";
-import { clockOf, yearKeys } from "../custom_components/solar_view/frontend/lib/core.js";
-import { totals as statsTotals, chargeLevelDay } from "../custom_components/solar_view/frontend/lib/stats.js";
-import { SKY, skyAt, dawnOf, greyOf, moonPhase, monthSun } from "../custom_components/solar_view/frontend/lib/sky.js";
-import { wearOf } from "../custom_components/solar_view/frontend/lib/advice.js";
-import { ring } from "../custom_components/solar_view/frontend/lib/draw.js";
-import { paybackLeft, seasonGuess } from "../custom_components/solar_view/frontend/lib/money.js";
-import { shareRing, hoursTodayView, hoursTodayCard } from "../custom_components/solar_view/frontend/pages/energy.js";
-import { paybackCard, moneyHtml } from "../custom_components/solar_view/frontend/pages/money.js";
+import { readConfig } from "../custom_components/girasole/frontend/lib/config.js";
+import { STRINGS, LANGUAGES, loadLanguage } from "../custom_components/girasole/frontend/girasole.js";
+import { formats } from "../custom_components/girasole/frontend/lib/format.js";
+import { clockOf, yearKeys } from "../custom_components/girasole/frontend/lib/core.js";
+import { totals as statsTotals, chargeLevelDay } from "../custom_components/girasole/frontend/lib/stats.js";
+import { SKY, skyAt, dawnOf, greyOf, moonPhase, monthSun } from "../custom_components/girasole/frontend/lib/sky.js";
+import { wearOf } from "../custom_components/girasole/frontend/lib/advice.js";
+import { ring } from "../custom_components/girasole/frontend/lib/draw.js";
+import { paybackLeft, seasonGuess } from "../custom_components/girasole/frontend/lib/money.js";
+import { shareRing, hoursTodayView, hoursTodayCard } from "../custom_components/girasole/frontend/pages/energy.js";
+import { paybackCard, moneyHtml } from "../custom_components/girasole/frontend/pages/money.js";
 // The entities and settings in one object, as the panel keeps them (see _load).
 const fromConfig = (...a) => { const { ids, options } = readConfig(...a); return { ...ids, ...options }; };
 // totals as the checks call it: the entities and settings in one object, then the day, 5 minute and hour rows, the
@@ -92,12 +92,12 @@ const textFiles = () => performance.getEntriesByType("resource").map((e) => e.na
 {
   const supported = (l) => [l, l.split("-")[0]].find((c) => Object.hasOwn(LANGUAGES, c));
   let chosen = "";
-  try { chosen = localStorage.getItem("solar-view-language") ?? ""; } catch (e) { /* no storage */ }
+  try { chosen = localStorage.getItem("girasole-language") ?? ""; } catch (e) { /* no storage */ }
   const guess = supported(chosen) ?? supported(document.documentElement.lang) ?? "en";
   console.assert(textFiles().sort().join() === [...new Set(["en", guess])].sort().join(), "texts: the first load fetched other languages", textFiles());
 }
 // The panel above has read its switches (?display=) by now: the checks below start with every switch on.
-try { localStorage.removeItem("solar-view-show"); } catch (e) { /* no storage: nothing kept */ }
+try { localStorage.removeItem("girasole-show"); } catch (e) { /* no storage: nothing kept */ }
 // The clock of the whole page, the panel's and the checks' alike: the real one moved by `offset`, so it
 // keeps ticking from the time picked in the drawer (?at=). The fake data below is built from it too.
 const trueNow = Date.now.bind(Date);
@@ -390,7 +390,7 @@ function fakeHass(s, loading = false) {
   if (s) {
     const [solar, battery, grid, chargeLevel, elevation, rising] = s.v;
     set("sun.sun", elevation > 0 ? "above_horizon" : "below_horizon", { elevation, rising });
-    if (s.ahead) { states["sensor.solar_view_forecast"] = fakeForecast(s); states["sensor.solar_view_bills"] = fakeBills(s); }
+    if (s.ahead) { states["sensor.girasole_forecast"] = fakeForecast(s); states["sensor.girasole_bills"] = fakeBills(s); }
     if (s.weather) set("weather.home", s.weather, s.cover === undefined ? {} : { cloud_coverage: s.cover }); // a weather entity's state, e.g. "rainy", and its cloud cover in %
     // Home Assistant still starting: everything is there except the energy sensors.
     if (!loading) {
@@ -424,7 +424,7 @@ function fakeHass(s, loading = false) {
   };
 }
 
-const panel = document.querySelector("solar-view");
+const panel = document.querySelector("girasole-panel");
 pinVisible(panel);
 if (q.has("day")) panel.testDay = Number(q.get("day"));
 panel.narrow = innerWidth < 870;
@@ -533,7 +533,7 @@ const form = document.querySelector("#dev form");
 <fieldset><legend>Time</legend><input type="date" name="date"> <button type="button" data-do="now">real time</button>${range("minute", "time", 0, 1439, 15)}</fieldset>
 <fieldset class="data"><legend>Data on record</legend>${[["none", "No data", "no past days' hours, no sensor, no Solar Forecast: the page has only the live values"],
     ["usual_days", "usual_days", "the last 14 days, hour by hour (a usual day); no Solar Forecast"],
-    ["weather", "weather", "the solar_view sensor's sun, cloud and rain; no house use"],
+    ["weather", "weather", "the girasole sensor's sun, cloud and rain; no house use"],
     ["usual_days_weather", "usual_days_weather", "a Solar Forecast in the Energy settings for the sun, and a usual day once on record"]]
     .map(([v, l, t]) => `<label title="${t}"><input type="radio" name="fc" value="${v}">${l}</label>`).join("")}
   <br><label title="the panel config's level: auto (no level key) predicts with what the data allows; a level whose data is missing steps down, with one console warning per step">level <select name="level">${opt([["auto", "auto (no key)"], ...LEVEL_NAMES.map((l) => [l])])}</select></label>
@@ -641,7 +641,7 @@ fill();
 
 // A throwaway panel, drawn once its numbers have loaded.
 const draw = async (hass, more = {}, config) => {
-  const p = document.createElement("solar-view");
+  const p = document.createElement("girasole-panel");
   pinVisible(p);
   if (config) p.panel = { config };
   Object.assign(p, more.props || {});
@@ -666,7 +666,7 @@ const attach = (p) => {
 // Their panels each remember their own numbers, so this runs again once they are done.
 async function remember() {
   const s = current();
-  if (q.get("first") === "1") try { localStorage.removeItem("solar-view-last"); } catch (e) { /* no storage: a first visit anyway */ }
+  if (q.get("first") === "1") try { localStorage.removeItem("girasole-last"); } catch (e) { /* no storage: a first visit anyway */ }
   else if (s && !s.offline) await draw(fakeHass(s), {}, configOf(s));
 }
 // A tab opened in the background starts hidden, and the panel does not draw while hidden: wait for it, listed
@@ -693,7 +693,7 @@ if (q.get("shot") === "1") document.getElementById("dev-open").hidden = true;
   const p = await draw(fakeHass(SCENARIOS.nobattery), { ...en, props: { testDay: 1 } }, { ...ALL_MACHINES, advice: { [late]: { go: ["Own line"] } } });
   attach(p);
   let saved = null;
-  try { saved = localStorage.getItem("solar-view-language"); } catch (e) { /* no storage */ }
+  try { saved = localStorage.getItem("girasole-language"); } catch (e) { /* no storage */ }
   const pick = p._gearDialog().querySelector('select[name="language"]'), tab = () => $(p, ".tabs button").textContent;
   pick.value = late;
   pick.dispatchEvent(new Event("change", { bubbles: true }));
@@ -707,13 +707,13 @@ if (q.get("shot") === "1") document.getElementById("dev-open").hidden = true;
   p._redraw();
   await tick();
   console.assert($(p, ".advice p").textContent === "Own line", "a language loaded late: the owner's own lines missing", $(p, ".advice p").textContent);
-  try { saved === null ? localStorage.removeItem("solar-view-language") : localStorage.setItem("solar-view-language", saved); } catch (e) { /* no storage */ }
+  try { saved === null ? localStorage.removeItem("girasole-language") : localStorage.setItem("girasole-language", saved); } catch (e) { /* no storage */ }
   p.remove();
 }
 await Promise.all(Object.keys(LANGUAGES).map(loadLanguage));
 // Each language's file as written, without the English the panel puts under it.
 const TEXTS = Object.fromEntries(await Promise.all(Object.keys(LANGUAGES).map(async (code) => {
-  const own = (await import(`../custom_components/solar_view/frontend/strings/${code}.js`)).STRINGS;
+  const own = (await import(`../custom_components/girasole/frontend/strings/${code}.js`)).STRINGS;
   console.assert(Object.keys(own).join() === code, `strings/${code}.js: holds another language`, Object.keys(own));
   return [code, own[code]];
 })));
@@ -846,7 +846,7 @@ for (const [k, s] of Object.entries(SCENARIOS)) {
   console.assert(p._ahead === first, "forecast: worked through again with the same state");
   const next = fakeForecast({ ahead: "cloudy" });
   next.state = new Date(Date.parse(next.state) - 36e5).toISOString(); // an hour older, still fresh
-  p.hass = { ...p.hass, states: { ...p.hass.states, "sensor.solar_view_forecast": next } };
+  p.hass = { ...p.hass, states: { ...p.hass.states, "sensor.girasole_forecast": next } };
   console.assert(p._ahead !== first && p._ahead?.hours[0].cloud === 80 && calls === asked, `forecast: new state not worked through, or the statistics asked again (${calls - asked})`, p._ahead);
 }
 
@@ -888,21 +888,21 @@ for (const text of Object.values(TEXTS).flatMap((t) => flatLines(t).map(([, v]) 
 
 // Check: the day simulation against the shared cases (the integration's Python test runs the same file).
 {
-  const { simulate } = await import("../custom_components/solar_view/frontend/lib/forecast.js");
+  const { simulate } = await import("../custom_components/girasole/frontend/lib/forecast.js");
   const cases = await (await fetch("./simulate-cases.json")).json();
   for (const c of cases) {
     const got = simulate(c.hours, c.chargeLevel, c.battery, c.exportMaxKw, c.firstShare)
       .map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, r3(v)])));
     console.assert(JSON.stringify(got) === JSON.stringify(c.expect), `simulate: ${c.name}`, got, c.expect);
   }
-  const { efficiencyOf } = await import("../custom_components/solar_view/frontend/lib/forecast.js");
+  const { efficiencyOf } = await import("../custom_components/girasole/frontend/lib/forecast.js");
   console.assert(efficiencyOf(9, 10, 6) === 0.95 && efficiencyOf(9, 10, 7) === 0.9 && efficiencyOf(5, 10, 30) === 0.75 && efficiencyOf(11, 10, 30) === 1, "efficiency: wrong default or clamp");
 }
 
 // Check: the forecast shape, from the sensor or built by the page, at fixed times in Rome
 // (2026-10-25 is the 25 hour day: clocks go back at 03:00).
 {
-  const { forecastOf, scenarioHours, findForecast, findBills } = await import("../custom_components/solar_view/frontend/lib/forecast.js");
+  const { forecastOf, scenarioHours, findForecast, findBills } = await import("../custom_components/girasole/frontend/lib/forecast.js");
   const clock = clockOf("Europe/Rome");
   const at = Date.parse;
   // A sensor with every hour from midnight of `first` to the end of `last`: sun 1 kWh mid from 10 to 15.
@@ -1025,16 +1025,16 @@ for (const text of Object.values(TEXTS).flatMap((t) => flatLines(t).map(([, v]) 
 
   // The sensors are found by translation key when renamed, else by their fixed id; the forecast never as the bills.
   const A = { state: "a" }, B = { state: "b" }, M = { state: "2026-10" };
-  const ours = { "sensor.other": { platform: "x", translation_key: "forecast" }, "sensor.my_bills": { platform: "solar_view", translation_key: "bills" }, "sensor.my_forecast": { platform: "solar_view", translation_key: "forecast" } };
-  console.assert(findForecast({ entities: ours, states: { "sensor.other": B, "sensor.my_bills": M, "sensor.my_forecast": A, "sensor.solar_view_forecast": B } }) === A, "findForecast: renamed entity not found, or the bills sensor taken");
-  console.assert(findBills({ entities: ours, states: { "sensor.my_bills": M, "sensor.my_forecast": A } }) === M && findBills({ entities: {}, states: { "sensor.solar_view_bills": M } }) === M, "findBills: renamed or fixed id not found");
-  console.assert(findForecast({ entities: {}, states: { "sensor.solar_view_forecast": B } }) === B && findForecast({ states: {} }) === undefined, "findForecast: fallback wrong");
+  const ours = { "sensor.other": { platform: "x", translation_key: "forecast" }, "sensor.my_bills": { platform: "girasole", translation_key: "bills" }, "sensor.my_forecast": { platform: "girasole", translation_key: "forecast" } };
+  console.assert(findForecast({ entities: ours, states: { "sensor.other": B, "sensor.my_bills": M, "sensor.my_forecast": A, "sensor.girasole_forecast": B } }) === A, "findForecast: renamed entity not found, or the bills sensor taken");
+  console.assert(findBills({ entities: ours, states: { "sensor.my_bills": M, "sensor.my_forecast": A } }) === M && findBills({ entities: {}, states: { "sensor.girasole_bills": M } }) === M, "findBills: renamed or fixed id not found");
+  console.assert(findForecast({ entities: {}, states: { "sensor.girasole_forecast": B } }) === B && findForecast({ states: {} }) === undefined, "findForecast: fallback wrong");
 }
 
 // Check: what the page derives from the forecast (ghosts, lasts until, best time, money, month end),
 // at fixed times in Rome.
 {
-  const { lookAhead, bandOf, bandPrices, machineOf } = await import("../custom_components/solar_view/frontend/lib/forecast.js");
+  const { lookAhead, bandOf, bandPrices, machineOf } = await import("../custom_components/girasole/frontend/lib/forecast.js");
   const clock = clockOf("Europe/Rome");
   const at = Date.parse, H = 36e5;
   // A forecast from the present hour to the end of tomorrow, sun and use by clock hour, low and high
@@ -1251,7 +1251,7 @@ for (const text of Object.values(TEXTS).flatMap((t) => flatLines(t).map(([, v]) 
 
 // Check: money so far, hour by hour, at each hour's price; standby left out of the savings, never below 0.
 {
-  const { moneySoFar } = await import("../custom_components/solar_view/frontend/lib/money.js");
+  const { moneySoFar } = await import("../custom_components/girasole/frontend/lib/money.js");
   const H = 36e5;
   const hours = { [H]: { loadKwh: 1, gridImportKwh: 0.2, gridExportKwh: 0 }, [2 * H]: { loadKwh: 0.5, gridImportKwh: 0, gridExportKwh: 1 },
     [3 * H]: { loadKwh: 0.05, gridImportKwh: 0.05, gridExportKwh: 0 } };
@@ -1444,7 +1444,7 @@ for (const text of Object.values(TEXTS).flatMap((t) => flatLines(t).map(([, v]) 
     const phase = moonPhase(Date.now());
     const overcast = () => {
       const h = fakeHass({ ...SCENARIOS.sunny, ahead: "cloudy" });
-      h.states["sensor.solar_view_forecast"].attributes.hours.forEach((x) => { x.cloud = 95; });
+      h.states["sensor.girasole_forecast"].attributes.hours.forEach((x) => { x.cloud = 95; });
       return h;
     };
     const got = [await icon("sunny"), await icon("cloudy"), await icon(overcast), await icon("rain"), await icon(night), await icon({ ...night, ahead: "cloudy" }), await icon("stale"), await icon({ ...SCENARIOS.stale, weather: "rainy" }), await icon({ ...SCENARIOS.rain, weather: "snowy" })];
@@ -2018,7 +2018,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
 // gear. Each switch turns off what it names, and turned on again brings it back. Only what is off is kept in localStorage, read when a panel is created; storage that throws
 // keeps everything on and a switch still works for this view. Storage is left empty for the checks after.
 {
-  const SHOW = "solar-view-show";
+  const SHOW = "girasole-show";
   // A checkbox only fires change while connected.
   const flip = (p, n) => { document.body.append(p); p._gearDialog().querySelector(`input[name="${n}"]`)?.click(); p.remove(); };
   // A panel created with these switches off, as a reload would find them.
@@ -2390,7 +2390,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
   console.assert(late.monthDays[3]?.solarKwh === 6, "totals: just after midnight yesterday unknown while its 5 minute rows hold it", late.monthDays[3]);
   const chargeLevel = chargeLevelDay({ a: [{ start: day + 9 * H, mean: 20 }, { start: day + 10 * H, mean: 30 }], b: [{ start: day + 10 * H, mean: 60 }] }, { a: 5, b: 15 }, utc, day + 12 * H, ["a", "b"]);
   console.assert(chargeLevel.length === 1 && chargeLevel[0][0] === day + 10 * H && chargeLevel[0][1] === 52.5, "battery charge: one battery's mean read as all of them", chargeLevel);
-  const { moneySoFar } = await import("../custom_components/solar_view/frontend/lib/money.js");
+  const { moneySoFar } = await import("../custom_components/girasole/frontend/lib/money.js");
   const m = moneySoFar({ [day]: { loadKwh: 1, gridImportKwh: null, gridExportKwh: 0.5 } }, () => 0.3, () => 0.1, 0, day + H);
   console.assert(m.saved === null && m.cost === null && m.earned === 0.05, "money so far: an unknown import counted as 0", m);
 }
@@ -2469,7 +2469,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
   enter(node());
   console.assert(tip(), "hint: not shown again after leaving and coming back");
   let saved = null;
-  try { saved = localStorage.getItem("solar-view-language"); } catch (e) { /* no storage */ }
+  try { saved = localStorage.getItem("girasole-language"); } catch (e) { /* no storage */ }
   const pick = p._gearDialog().querySelector('select[name="language"]');
   pick.value = "it";
   pick.dispatchEvent(new Event("change", { bubbles: true }));
@@ -2478,7 +2478,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
   pick.dispatchEvent(new Event("change", { bubbles: true }));
   console.assert(p.getAttribute("lang") === "en" && tabs[0].textContent === STRINGS.en.tabs.now
     && (!CSS.supports("appearance", "base-select") || $(p, "selectedcontent").textContent === STRINGS.en.shared.languageAuto), "language: Automatic does not go back to the viewer's, or is not named");
-  try { saved === null ? localStorage.removeItem("solar-view-language") : localStorage.setItem("solar-view-language", saved); } catch (e) { /* no storage */ }
+  try { saved === null ? localStorage.removeItem("girasole-language") : localStorage.setItem("girasole-language", saved); } catch (e) { /* no storage */ }
   undo();
   p.remove();
 }
@@ -2573,7 +2573,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
     && /[AP]M/.test(await clockText({ time_format: "24" }, "12")), "time format: 12 or 24 hours not followed");
 
   // Properties set before the element was defined (Home Assistant on a first visit) must still draw.
-  p = document.createElement("solar-view");
+  p = document.createElement("girasole-panel");
   for (const [k, v] of Object.entries({ hass: midday(), narrow: true, panel: { config: {} } })) Object.defineProperty(p, k, { value: v, writable: true, configurable: true, enumerable: true });
   attach(p); await tick(); p.remove();
   console.assert($(p, "#now .advice") && $(p, ".tabs button").textContent, "early properties: the page stayed empty");
@@ -2596,22 +2596,22 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
   console.assert(!hinted(p), "skeleton: hint shows placeholder numbers");
 
   // On the page before Home Assistant hands it anything: a sky, not a blank page.
-  const bare = document.createElement("solar-view");
+  const bare = document.createElement("girasole-panel");
   document.body.append(bare);
   console.assert(bare.style.getPropertyValue("--l1"), "no hass yet: a blank page, no sky");
   bare.remove();
 
   // A remembered copy of an old shape is not used (see placeholder): the typical numbers stand in.
-  localStorage.setItem("solar-view-last", JSON.stringify({ now: { chargeLevel: 50 }, monthDays: [{ solarKwh: 3 }], battery: null }));
+  localStorage.setItem("girasole-last", JSON.stringify({ now: { chargeLevel: 50 }, monthDays: [{ solarKwh: 3 }], battery: null }));
   p = await draw(fakeHass(SCENARIOS.midday, true));
   console.assert(p && $(p, "#now .advice"), "remembered copy of an old shape: blank page");
   // One of the right shape that still cannot be drawn: the draw fails, the copy goes, the typical numbers stand in.
-  localStorage.setItem("solar-view-last", JSON.stringify({ now: { chargeLevel: 50 }, monthDays: [{ solarKwh: 3 }], battery: null, sends: true }));
+  localStorage.setItem("girasole-last", JSON.stringify({ now: { chargeLevel: 50 }, monthDays: [{ solarKwh: 3 }], battery: null, sends: true }));
   const error = console.error;
   let failedDraws = 0;
   console.error = () => { failedDraws++; }; // the panel reports the failed draw, which is expected here
   try { p = await draw(fakeHass(SCENARIOS.midday, true)); } catch (e) { p = null; } finally { console.error = error; }
-  console.assert(failedDraws > 0 && localStorage.getItem("solar-view-last") === null && p && $(p, "#now .advice"), "broken remembered copy: no failed draw, the copy kept, or a blank page", failedDraws);
+  console.assert(failedDraws > 0 && localStorage.getItem("girasole-last") === null && p && $(p, "#now .advice"), "broken remembered copy: no failed draw, the copy kept, or a blank page", failedDraws);
 
   // Nothing is remembered now, as on a first visit: that skeleton must not be redrawn by every update.
   const header = $(p, "#now header");
@@ -2625,7 +2625,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
     .concat([...p.shadowRoot.querySelectorAll(".tabs button")].filter((b) => !b.hidden).length, p.shadowRoot.querySelectorAll(".flow .node").length).join(" | ");
   for (const [name, config] of [["midday"], ["nobattery"], ["midday", { system_cost: 9000 }]]) {
     const loaded = shape(await draw(fakeHass(SCENARIOS[name]), {}, config));
-    localStorage.removeItem("solar-view-last");
+    localStorage.removeItem("girasole-last");
     const skel = shape(await draw(fakeHass(SCENARIOS[name], true), {}, config));
     console.assert(skel === loaded, `first visit, ${name}${config ? " with payback" : ""}: the skeleton's pages or cards are not the loaded ones`, skel, loaded);
   }
@@ -2653,7 +2653,7 @@ for (const [today, out] of [[SCENARIOS.winter.today, 0.3], [[7.8, 6.1, 0.2, 0], 
   // the hour rows again, but not the day and month rows, which wait for the next day (see the fetch table).
   const asks = [], t0 = localMidnight() + 10 * 36e5 + 20 * 60e3;
   at(t0); h = midday();
-  p = document.createElement("solar-view");
+  p = document.createElement("girasole-panel");
   p.hass = { ...h, callWS: (m) => { asks.push(m.period ?? m.type); return h.callWS(m); } }; p.panel = { config: {} };
   await tick();
   console.assert(asks.filter((a) => a === "5minute").length === 1, `cache: opening the page loaded ${asks.filter((a) => a === "5minute").length} times`, asks);
@@ -2779,7 +2779,7 @@ function boxes() {
 async function skeletonCheck(first = false) {
   const s = current();
   await new Promise((r) => setTimeout(r, 400)); // the statistics have landed and been remembered
-  if (first) localStorage.removeItem("solar-view-last");
+  if (first) localStorage.removeItem("girasole-last");
   const still = () => panel.shadowRoot.querySelector(".pager").classList.remove("fresh"); // the rise animation moves things 8px
   panel.hass = fakeHass(s, true);
   still();
@@ -2810,7 +2810,7 @@ if (q.get("check") === "skeleton" && current() && !current().offline) skeletonCh
 // what the page then says is read back from its DOM and held against plain rules. The page lists
 // what it saw, what it never saw, and the first combinations that break a rule.
 // The numbers in the rules (16 above the floor, 85 %, 1000 W...) repeat the constants of
-// solar-view.js on purpose, as a second opinion: tune one, tune the other.
+// girasole.js on purpose, as a second opinion: tune one, tune the other.
 if (q.has("sweep")) {
   const t = STRINGS.en;
   const FLOOR = fromConfig(null).battery.floor, LOW = FLOOR + 16, HIGH = 85;
@@ -2844,7 +2844,7 @@ if (q.has("sweep")) {
   // Words that time the big loads: beside a washer line, neither the line shown nor a line its pool keeps there
   // (all but the built-in ones loadLines names) may use them.
   const LOADS = /\b(big|loads?|appliances?|wash\w*|laundry|dishwasher|oven)\b/i;
-  const skipped = (await import("../custom_components/solar_view/frontend/lib/advice.js")).loadLines(t);
+  const skipped = (await import("../custom_components/girasole/frontend/lib/advice.js")).loadLines(t);
   const LINES = { [t.now.charging]: "charging", [t.now.chargingGrid]: "chargingGrid", [t.now.lastsUntilSun]: "untilSun", [t.now.discharging]: "discharging", [t.now.resting]: "resting" };
   const WORDS = Object.fromEntries(["empty", "low", "good", "nearlyFull", "full"].map((k) => [t.shared[k], k]));
   const seen = {}, combos = new Map(), failures = [];
