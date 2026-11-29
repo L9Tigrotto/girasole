@@ -29,19 +29,21 @@ Developed and tested on Home Assistant 2026.11.2. Power sensors in the Energy se
 **Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. The Marketplace cannot update across the name change: it asks you to uninstall Solar view, and uninstalling deletes its entry together with its stored data and its options. Keep them first:
 
 1. Make a backup (Settings, System, Backups). If something goes wrong, restoring it brings Solar view back as it was.
-2. Write down the options: Settings, Devices & services, Solar view, the gear, each section in turn.
-3. In the config folder, copy the four files `.storage/solar_view`, `.storage/solar_view.bills`, `.storage/solar_view.pun` and `.storage/solar_view.files` out of `.storage` (to `solar_view_keep/`, say). They hold the bill prices, the PUN means, the list of read bills and what the forecast has learned.
-4. In the Marketplace, uninstall Solar view. Then copy the four files back into `.storage`, under the same names.
+2. Write down the options: Settings, Devices and services, Solar view, Configure, each section in turn.
+3. In the config folder, copy those of `.storage/solar_view`, `.storage/solar_view.bills`, `.storage/solar_view.pun` and `.storage/solar_view.files` that exist out of `.storage` (to `solar_view_keep/`, say). They hold what the forecast has learned, the bill prices, the PUN means (only with the PUN estimate on) and the list of read bills (only once a bill was read). The forecast history comes over only with `.storage/solar_view` back in place.
+4. In the Marketplace, uninstall Solar view. Then copy the files back into `.storage`, under the same names.
 5. In the Marketplace, download Girasole (if it is not listed, add `https://github.com/L9Tigrotto/girasole` with **Add from link**, type **Integration**) and restart Home Assistant.
-6. Add the Girasole integration (step 3) and enter the options again. On its first start it takes over the four files, renames `solar_view.yaml` to `girasole.yaml` and `solar_view_bills` to `girasole_bills`, and copies the forecast history. Each device keeps its page settings (language, clock, what to show) the first time it opens the page.
-7. In the Energy settings, tick Girasole as the solar panels' forecast (step 4). Then the four `solar_view` files, `solar_view_keep/` and the `solar_view:sun_forecast` statistic (Developer tools, Statistics) can go.
+6. Add the Girasole integration (step 3 of the install above) and enter the options again. On its first start it takes over the files, renames `solar_view.yaml` to `girasole.yaml` and `solar_view_bills` to `girasole_bills`, and copies the forecast history. Each device keeps its page settings (language, clock, what to show) the first time it opens the page.
+7. In the Energy settings, tick Girasole as the solar panels' forecast (step 4 of the install above).
+8. Automations, scripts and cards that use `sensor.solar_view_forecast`, `sensor.solar_view_bills` or the action `solar_view.set_month_prices` need the new names: `sensor.girasole_forecast`, `sensor.girasole_bills`, `girasole.set_month_prices`.
+9. Delete the `solar_view` files from `.storage`, `solar_view_keep/` and the `solar_view:sun_forecast` statistic (Developer tools, Statistics). Left there, they would be taken over again if Girasole is ever removed and added back.
 
 **Coming from the old Dashboard install?** Earlier versions were a Dashboard with a `panel_custom` block in `configuration.yaml`. The address cannot be added as an Integration while it is still listed as a Dashboard, so:
 
 1. Remove the `panel_custom` block from `configuration.yaml`.
 2. In the Marketplace (HACS before 2026.11), remove the Dashboard **Solar view** with the menu on its row.
 3. In the three dots menu at the top right, **Custom repositories**: remove `L9Tigrotto/ha-solar-view`.
-4. Add it again as an **Integration** and install it (steps above), then restart Home Assistant. The old sidebar entry is gone after the restart.
+4. Add `https://github.com/L9Tigrotto/girasole` as an **Integration** and install it (steps above), then restart Home Assistant. The old sidebar entry is gone after the restart.
 
 The last Dashboard version stays available as the tag `dashboard-final`.
 
@@ -462,4 +464,4 @@ The page talks only to your own Home Assistant. It keeps four things in the brow
 
 The integration sends no household or energy data anywhere. Once an hour it asks Open-Meteo for the weather at the latitude and longitude in its options. With the PUN estimate on, it downloads GME's public PUN prices (see [Months without a bill](#months-without-a-bill-italy-pun-index-gme)).
 
-The files are served without login, under `/girasole/`. They hold code only, never your data. Do not put secrets in them.
+The files are served without login, under `/girasole_files/`. They hold code only, never your data. Do not put secrets in them.

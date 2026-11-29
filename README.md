@@ -1,4 +1,4 @@
-<img src="custom_components/girasole/brand/icon.png" width="96" align="right" alt="">
+<p align="center"><img src="custom_components/girasole/brand/icon.png" width="128" alt=""></p>
 
 # Girasole
 

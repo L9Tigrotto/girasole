@@ -198,8 +198,6 @@ function readConfig(energyPreferences, config, costs = {}) {
   // their history in the cost statistics.
   const price = (entityKey, numberKey) => flat.map((s) => s[entityKey] ?? s[numberKey]).find((x) => x != null) ?? null;
   entityIds.price = { buy: price("entity_energy_price", "number_energy_price"), sell: price("entity_energy_price_export", "number_energy_price_export") };
-  // A Solar Forecast in the Energy settings (for the setup check).
-  entityIds.hasForecast = energySources.some((s) => s.type === "solar" && s.config_entry_solar_forecast?.length > 0);
 
   // The machines the page says when to start, by type (the language's word names each), in the order
   // written: typed figures, and a sensor whose runs replace them (see machineOf). None typed: no machines, so no

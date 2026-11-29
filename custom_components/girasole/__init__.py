@@ -130,7 +130,8 @@ async def _adopt_old_name(hass: HomeAssistant) -> None:
                 except OSError as err:
                     _LOGGER.warning("Girasole: %s could not be renamed to %s: %s", old, new, err)
 
-    await hass.async_add_executor_job(rename_files)
+    if not hass.config_entries.async_entries(OLD_DOMAIN):  # Solar view still installed reads them under its names
+        await hass.async_add_executor_job(rename_files)
     first = False
     for key in (DOMAIN, BILLS_STORE, PUN_STORE, FILES_STORE):
         new = Store(hass, 1, key)
