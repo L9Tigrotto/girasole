@@ -1,3 +1,5 @@
+<img src="custom_components/girasole/brand/icon.png" width="96" align="right" alt="">
+
 # Girasole
 
 Your solar system in plain words, as a page in Home Assistant.
