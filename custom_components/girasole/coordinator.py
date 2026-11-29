@@ -36,6 +36,9 @@ _LOGGER = logging.getLogger(__name__)
 REFETCH_AFTER = timedelta(minutes=55)  # saved weather younger than this is used without asking Open-Meteo
 
 
+STAT_METADATA = {"source": DOMAIN, "statistic_id": STAT_ID, "name": "Girasole sun forecast", "unit_of_measurement": "kWh",
+                 "unit_class": "energy", "has_sum": False, "mean_type": StatisticMeanType.ARITHMETIC}
+
 class GirasoleCoordinator(DataUpdateCoordinator[dict[str, Any] | None]):
     """data: {"written", "attributes", "wh_hours"}, or None while there is nothing to forecast from."""
 
@@ -78,11 +81,7 @@ class GirasoleCoordinator(DataUpdateCoordinator[dict[str, Any] | None]):
         sun = sun_hours(profile, weather)
         pending, done = update_pending(self._saved.get("pending", {}), sun, now, time_zone)
         if done:
-            async_add_external_statistics(self.hass, {
-                "source": DOMAIN, "statistic_id": STAT_ID, "name": "Girasole sun forecast",
-                "unit_of_measurement": "kWh", "unit_class": "energy", "has_sum": False,
-                "mean_type": StatisticMeanType.ARITHMETIC,
-            }, [{"start": t, "mean": v} for t, v in done])
+            async_add_external_statistics(self.hass, STAT_METADATA, [{"start": t, "mean": v} for t, v in done])
         self._saved["pending"] = pending
         ended = {**self._saved.get("ended", {}), **{t.isoformat(): v for t, v in done}}
         self._saved["ended"], self._saved["pairs"] = record_pairs(ended, self._saved.get("pairs", {}), rows, now, time_zone)

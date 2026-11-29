@@ -26,12 +26,13 @@ Developed and tested on Home Assistant 2026.11.2. Power sensors in the Energy se
 
 **Updating:** new versions show up in Settings, Updates. Install the update and restart Home Assistant. On a phone, if the old page stays, close the app fully and open it again.
 
-**Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. Install it beside the old one, then:
+**Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. It takes over Solar view's data on its first start, so follow this order:
 
-1. In the config folder, rename `solar_view.yaml` to `girasole.yaml` and the `solar_view_bills` folder to `girasole_bills`.
-2. Add the Girasole integration (step 3). On its first start it copies Solar view's stored bill prices, PUN means and list of read bills.
-3. Settings, Devices & services: delete the Solar view entry. Then remove Solar view in the Marketplace and restart Home Assistant.
-4. In the Energy settings, set the solar panels' forecast to Girasole (step 4). The forecast history in the Energy dashboard starts again, and each device asks for its page settings (language, clock, what to show) again.
+1. Settings, Devices & services, Solar view: in the three dots menu of its entry, **Disable**. Do not delete it yet: deleting it deletes its stored data.
+2. Install Girasole. The Marketplace offers it as an update of Solar view, since the repository was renamed. Restart Home Assistant.
+3. Add the Girasole integration (step 3). On its first start it renames `solar_view.yaml` to `girasole.yaml` and `solar_view_bills` to `girasole_bills`, and copies Solar view's stored bill prices, PUN means, list of read bills and forecast history. Each device keeps its page settings (language, clock, what to show) the first time it opens the page.
+4. Delete the Solar view entry. If `config/custom_components/solar_view` is still there, delete that folder and restart Home Assistant.
+5. In the Energy settings, set the solar panels' forecast to Girasole (step 4). The old `solar_view:sun_forecast` statistic stays until you delete it (Developer tools, Statistics).
 
 **Coming from the old Dashboard install?** Earlier versions were a Dashboard with a `panel_custom` block in `configuration.yaml`. The address cannot be added as an Integration while it is still listed as a Dashboard, so:
 

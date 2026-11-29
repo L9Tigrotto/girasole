@@ -2,9 +2,13 @@
 the Energy dashboard."""
 from __future__ import annotations
 
+import logging
+import os
 
 import voluptuous as vol
 
+from homeassistant.components.recorder import get_instance
+from homeassistant.components.recorder.statistics import async_add_external_statistics, statistics_during_period
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
@@ -15,12 +19,14 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .bills import Bills, kind_of
-from .const import (BILLS_STORE, CONF_PUN, DOMAIN, FILES_STORE, ISSUE_PICK, ISSUE_WEATHER, PUN_STORE,
-                    SERVICE_PRICES)
-from .coordinator import GirasoleCoordinator
+from .const import (BILLS_DIR, BILLS_STORE, CONF_PUN, CONFIG_FILE, DOMAIN, FILES_STORE, ISSUE_PICK, ISSUE_WEATHER,
+                    PUN_STORE, SERVICE_PRICES)
+from .coordinator import STAT_METADATA, GirasoleCoordinator
 from .panel import async_serve_files, async_setup_panel, remove_panel
 
+_LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
+OLD_DOMAIN = "solar_view"  # the integration's name until November 2026
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 type GirasoleConfigEntry = ConfigEntry[GirasoleCoordinator]
@@ -60,10 +66,10 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: GirasoleConfigEntry) -> bool:
+    await _adopt_old_name(hass)  # first: the panel reads girasole.yaml
     # The panel first: the page works without the forecast, so it stays in the sidebar while Open-Meteo is down
     # and the first refresh fails (setup retries, and replaces it).
     await async_setup_panel(hass, {**entry.data, **entry.options})
-    await _adopt_old_stores(hass)
     coordinator = GirasoleCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     coordinator.bills = bills = Bills(hass, pun=bool((entry.options or {}).get(CONF_PUN)), config={**entry.data, **entry.options})
@@ -112,13 +118,37 @@ async def async_remove_entry(hass: HomeAssistant, entry: GirasoleConfigEntry) ->
     await Store(hass, 1, FILES_STORE).async_remove()
 
 
-async def _adopt_old_stores(hass: HomeAssistant) -> None:
-    """The stores of the integration's old name, solar_view, copied once to an install that has none of its own, so
-    hand-set bill prices survive the rename. The old entry deletes its own when it is removed."""
+async def _adopt_old_name(hass: HomeAssistant) -> None:
+    """What Solar view (solar_view) kept, taken over once by an install that has none of its own: solar_view.yaml and
+    solar_view_bills/ renamed, the stores copied (hand-set bill prices cannot be read again) and, on the first start,
+    the sun_forecast history copied. The old entry deletes its own stores when it is removed."""
+    def rename_files() -> None:
+        for old, new in ((f"{OLD_DOMAIN}.yaml", CONFIG_FILE), (f"{OLD_DOMAIN}_bills", BILLS_DIR)):
+            if os.path.exists(old := hass.config.path(old)) and not os.path.exists(new := hass.config.path(new)):
+                try:
+                    os.rename(old, new)
+                except OSError as err:
+                    _LOGGER.warning("Girasole: %s could not be renamed to %s: %s", old, new, err)
+
+    await hass.async_add_executor_job(rename_files)
+    first = False
     for key in (DOMAIN, BILLS_STORE, PUN_STORE, FILES_STORE):
         new = Store(hass, 1, key)
-        if await new.async_load() is None and (old := await Store(hass, 1, "solar_view" + key[len(DOMAIN):]).async_load()) is not None:
+        if await new.async_load() is None and (old := await Store(hass, 1, OLD_DOMAIN + key[len(DOMAIN):]).async_load()) is not None:
             await new.async_save(old)
+            first = first or key == DOMAIN
+    if not first:
+        return
+    # The recorder renames only its own statistics, so the hours are written again under the new id.
+    old_id = f"{OLD_DOMAIN}:sun_forecast"
+    try:
+        rows = (await get_instance(hass).async_add_executor_job(
+            statistics_during_period, hass, dt_util.utc_from_timestamp(0), None, {old_id}, "hour", None, {"mean"})).get(old_id, [])
+        if hours := [{"start": dt_util.utc_from_timestamp(r["start"]), "mean": r["mean"]} for r in rows if r.get("mean") is not None]:
+            async_add_external_statistics(hass, STAT_METADATA, hours)
+            _LOGGER.info("Girasole: %s hours of the sun forecast copied from %s", len(hours), old_id)
+    except Exception as err:  # noqa: BLE001 - the history is a nicety, setup goes on without it
+        _LOGGER.warning("Girasole: the sun forecast history of %s could not be copied: %s", old_id, err)
 
 
 async def _reload(hass: HomeAssistant, entry: GirasoleConfigEntry) -> None:

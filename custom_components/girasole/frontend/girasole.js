@@ -29,6 +29,14 @@ const version = new URL(import.meta.url).search;
 // profile. Absent (Automatic) the page follows the viewer's language there. Each language by its own name.
 const LANGUAGE_KEY = "girasole-language";
 const CLOCK_KEY = "girasole-clock"; // this device's clock: "12" or "24"; none keeps the profile's
+// Girasole was Solar view until November 2026: this device's settings move over once.
+try {
+  for (const k of ["language", "clock", "show", "last"]) {
+    const old = localStorage.getItem(`solar-view-${k}`);
+    if (old !== null && localStorage.getItem(`girasole-${k}`) === null) localStorage.setItem(`girasole-${k}`, old);
+    localStorage.removeItem(`solar-view-${k}`);
+  }
+} catch (e) { /* no storage */ }
 const LANGUAGES = { en: "English", it: "Italiano", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", nl: "Nederlands", pl: "Polski" };
 // The texts of a language are sections of lines (lines.now.advice.go[3]). A language's own file takes over
 // English's section by section, line by line; a pool of lines (an array) is replaced whole.
