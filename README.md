@@ -4,11 +4,15 @@
 
 Your solar system in plain words, as a page in Home Assistant.
 
-Most solar dashboards are for whoever installed the system. This one is for everyone else. It says "The house is using energy from the panels" instead of showing watts, calls the battery "Low", "Good" or "Full" next to its percent, says how long it will power the house (from the solar forecast and your usual day, hour by hour), and gives one line of advice that follows the moment: "Dishes to wash? The sun is ready!" when there is sun to spare, a warning when the battery runs low, a hint to wait when tomorrow looks sunnier. A separate line says when to start the washer. You can add [advice lines of your own](docs/setup.md#your-own-advice-lines).
+Girasole is Italian for sunflower: the flower that turns to follow the sun. The page does the same, with what the sun is doing now and will do in the days ahead.
 
-Any brand works, because it reads Home Assistant's own Energy settings. Three pages: **Now** (the house right now, the battery and the coming days), **Energy** (today hour by hour and a year of production) and **Money** (payback, daily returns, prices and the month balance). Swipe between them on a phone; on a wide screen they stand side by side. Light and dark. 8 languages (en, it, es, fr, de, pt, nl, pl) and a 12 or 24 hour clock, following each user's profile. Big phone text gets a layout of its own.
+It says "The house is using energy from the panels" instead of showing watts, tells how long the battery will last, and gives one line of advice for the moment, like "Dishes to wash? The sun is ready!". Another line says when to start the washer. You can add [advice lines of your own](docs/setup.md#your-own-advice-lines).
 
-A Home Assistant integration that serves the page: no build step. Installs and updates through the Marketplace (HACS before Home Assistant 2026.11). No household or energy data leaves your Home Assistant: the integration asks Open-Meteo for the weather at your location and, with the Italian PUN estimate on, GME for its public prices (see [Privacy](docs/setup.md#privacy)).
+- **Any brand:** it reads Home Assistant's own Energy settings.
+- **Three pages:** Now, Energy and Money (payback, prices, the month balance). Swipe on a phone, side by side on a wide screen.
+- **8 languages**, light and dark, 12 or 24 hour clock, following each user's profile.
+- **Private:** no household or energy data leaves Home Assistant. It asks Open-Meteo for the weather and, with the PUN estimate on, GME for public prices ([Privacy](docs/setup.md#privacy)).
+- **Installs** from the Marketplace as an integration, with no build step.
 
 ![Now, Energy and Money side by side on a desktop, dark theme](docs/screenshots/desktop-dark.png)
 
