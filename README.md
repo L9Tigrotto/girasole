@@ -4,7 +4,7 @@
 
 Your solar system in plain words, as a page in Home Assistant.
 
-Girasole is Italian for sunflower: the flower that turns to follow the sun. The page does the same, with what the sun is doing now and will do in the days ahead.
+*Girasole* is Italian for sunflower: the flower that turns to follow the sun. The page does the same, with what the sun is doing now and will do in the days ahead.
 
 It says "The house is using energy from the panels" instead of showing watts, tells how long the battery will last, and gives one line of advice for the moment, like "Dishes to wash? The sun is ready!". Another line says when to start the washer. You can add [advice lines of your own](docs/setup.md#your-own-advice-lines).
 
