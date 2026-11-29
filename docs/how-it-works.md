@@ -32,7 +32,7 @@ What each level shows:
 | Advice `soon`, `later`, `wait` | | | yes | yes |
 | "Enough until", the battery in an hour, the washer line, advice `short`, `okLasts`, `fills` | | yes | | yes |
 | Today by hour: the hours to come | | yes | sun only | yes |
-| Power origin: the small rings (wide screens) | | yes | | yes |
+| Power origin: the small rings | | yes | | yes |
 | Production: days to come and month end | | yes | yes | yes |
 | Daily returns: days to come; Month balance: month end | | yes | | yes |
 | Payback: time left | | yes | | yes |
@@ -131,7 +131,7 @@ The advice card shows one line a day from a pool that fits the moment. The pools
 
 ## Energy
 
-- **Power origin:** a ring of where today's power came from (sun, battery, grid). The share from the sun and the battery is in its middle. Under it, each source's kWh so far, and what was sent when there was any. On a wide screen with a forecast that has house use, two small rings sit beside it: the same split in an hour and at the end of the day, as the likely run expects.
+- **Power origin:** a ring of where today's power came from (sun, battery, grid). The share from the sun and the battery is in its middle. Under it, each source's kWh so far, and what was sent when there was any. With a forecast that has house use, two small rings sit beside it (under it on a phone): the same split in an hour and at the end of the day, as the likely run expects.
 - **Today by hour:** today from midnight to 23:59, on two charts with one timeline. On top, with a battery, the charge in percent hour by hour, and dashes for where it should go until midnight. The red dashed line is `battery_floor`. Under it, a line each for what the sun made, what the house used and what came from the grid: solid for the hours done, dashed for the hours to come. Tap or point at an hour to see its figures under the charts.
 - **Production:** a bar for each of the last 12 months, oldest on the left, this month on the right. The year mark ('25) sits where the year changes. A month with days not on record shows the total of the days it has, marked as partial. Under the bars, the picked month's days as a line, a dot a day. With a forecast, this month's days to come continue the line as dashes: tomorrow as the forecast expects it, later days from the Solar Forecast as far as it reaches, then the usual day's sun. This month's bar gets a faded block up to where the month should end. A month with a day of no numbers on record has no month end. Before a usual day is on record, the dashes at `usual_days_weather` are the Solar Forecast's days alone, with no month end. At `weather`, the days to come stop where the sensor's forecast stops, and the month end shows only once they reach the month's last day.
 

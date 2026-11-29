@@ -285,7 +285,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
    without labels, under the big ring and its sentence; beside them once there is room for its side labels. */
 .share{container:share / inline-size}
 .rings{display:flex;flex-direction:column;align-items:center}
-.rings-ahead{display:none;justify-content:center;gap:24px;margin:10px 0 4px;padding:0;list-style:none}
+.rings-ahead{display:flex;justify-content:center;gap:24px;margin:10px 0 4px;padding:0;list-style:none}
 .rings-ahead li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--t-s);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .share .rings-ahead .ring-box{width:100px;margin:0}
 .rings-ahead .ring .lead{display:none}
@@ -660,16 +660,6 @@ dialog form > button{display:block;flex:none;min-height:44px;margin:12px 20px 16
 :host([big]) .days li{grid-template-columns:2.4em 26px minmax(0,1fr) 2em;gap:4px}
 :host([big]) .days .now-label{display:none}
 :host([big]) .days.with-use{margin-top:4px}
-/* Owner detail, for the wide screen only (see below): Power origin's small rings and their help line. */
-.read li:has(> [data-t="help.shareAhead"]){display:none}
-
-/* The owner detail above, on the wide screen. By the panel's name: the small rings sit in Power origin's own
-   container (see .share). */
-@container panel (min-width:1004px){
-  .rings-ahead{display:flex}
-  .read li:has(> [data-t="help.shareAhead"]):not([hidden]){display:flex}
-}
-
 /* Wide panels: no paging, the pages stand side by side. */
 @container (min-width:1004px){
   /* Full width, so the wheel scrolls it over the bands beside the columns too; the padding keeps the
