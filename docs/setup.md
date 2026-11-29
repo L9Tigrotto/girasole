@@ -26,13 +26,15 @@ Developed and tested on Home Assistant 2026.11.2. Power sensors in the Energy se
 
 **Updating:** new versions show up in Settings, Updates. Install the update and restart Home Assistant. On a phone, if the old page stays, close the app fully and open it again.
 
-**Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. It takes over Solar view's data on its first start, so follow this order:
+**Coming from Solar view?** Girasole was called Solar view (`solar_view`) until November 2026. The Marketplace cannot update across the name change: it asks you to uninstall Solar view, and uninstalling deletes its entry together with its stored data and its options. Keep them first:
 
-1. Settings, Devices & services, Solar view: in the three dots menu of its entry, **Disable**. Do not delete it yet: deleting it deletes its stored data.
-2. Install Girasole. The Marketplace offers it as an update of Solar view, since the repository was renamed. Restart Home Assistant.
-3. Add the Girasole integration (step 3). On its first start it renames `solar_view.yaml` to `girasole.yaml` and `solar_view_bills` to `girasole_bills`, and copies Solar view's stored bill prices, PUN means, list of read bills and forecast history. Each device keeps its page settings (language, clock, what to show) the first time it opens the page.
-4. Delete the Solar view entry. If `config/custom_components/solar_view` is still there, delete that folder and restart Home Assistant.
-5. In the Energy settings, set the solar panels' forecast to Girasole (step 4). The old `solar_view:sun_forecast` statistic stays until you delete it (Developer tools, Statistics).
+1. Make a backup (Settings, System, Backups). If something goes wrong, restoring it brings Solar view back as it was.
+2. Write down the options: Settings, Devices & services, Solar view, the gear, each section in turn.
+3. In the config folder, copy the four files `.storage/solar_view`, `.storage/solar_view.bills`, `.storage/solar_view.pun` and `.storage/solar_view.files` out of `.storage` (to `solar_view_keep/`, say). They hold the bill prices, the PUN means, the list of read bills and what the forecast has learned.
+4. In the Marketplace, uninstall Solar view. Then copy the four files back into `.storage`, under the same names.
+5. In the Marketplace, download Girasole (if it is not listed, add `https://github.com/L9Tigrotto/girasole` with **Add from link**, type **Integration**) and restart Home Assistant.
+6. Add the Girasole integration (step 3) and enter the options again. On its first start it takes over the four files, renames `solar_view.yaml` to `girasole.yaml` and `solar_view_bills` to `girasole_bills`, and copies the forecast history. Each device keeps its page settings (language, clock, what to show) the first time it opens the page.
+7. In the Energy settings, tick Girasole as the solar panels' forecast (step 4). Then the four `solar_view` files, `solar_view_keep/` and the `solar_view:sun_forecast` statistic (Developer tools, Statistics) can go.
 
 **Coming from the old Dashboard install?** Earlier versions were a Dashboard with a `panel_custom` block in `configuration.yaml`. The address cannot be added as an Integration while it is still listed as a Dashboard, so:
 

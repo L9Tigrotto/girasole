@@ -147,7 +147,8 @@ class GirasoleCoordinator(DataUpdateCoordinator[dict[str, Any] | None]):
             self._say("no_solar", "Girasole: no solar panels in the Energy settings, nothing to forecast")
             return None
         self._said.discard("no_solar")
-        self._linked = forecast_linked(sources, self.config_entry.entry_id)
+        self._linked = forecast_linked(sources, self.config_entry.entry_id,
+                                       {e.entry_id for e in self.hass.config_entries.async_entries()})
         if self._linked:
             ir.async_delete_issue(self.hass, DOMAIN, ISSUE_PICK)
         else:

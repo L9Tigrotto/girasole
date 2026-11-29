@@ -119,12 +119,13 @@ def weather_url(latitude: float, longitude: float, model: str) -> str:
     return "https://api.open-meteo.com/v1/forecast?" + urlencode(q, safe=",")
 
 
-def forecast_linked(sources: list[dict], entry_id: str) -> bool:
+def forecast_linked(sources: list[dict], entry_id: str, existing: set[str]) -> bool:
     """Whether the Energy settings' solar forecasts are this entry alone. The page and the Energy dashboard add up
     every forecast linked to any solar source, and this one already covers all the panels: another beside it counts
-    the sun twice, and the page at auto reads the other alone when this one is not linked."""
+    the sun twice, and the page at auto reads the other alone when this one is not linked. Only `existing` entries
+    count: a deleted one stays in the list, with no box in the Energy dialog to untick it."""
     linked = {e for s in sources if s.get("type") == "solar" for e in s.get("config_entry_solar_forecast") or []}
-    return linked == {entry_id}
+    return linked & existing == {entry_id}
 
 
 def merge_weather(hourly: dict, model: str) -> dict[datetime, Weather]:

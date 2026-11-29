@@ -247,16 +247,18 @@ def test_pending_keeps_last_forecast_of_the_day_before_and_writes_once():
     ([["open_meteo"]], False),
     ([["ours", "open_meteo"]], False),
     ([["ours"], ["open_meteo"]], False),
+    ([["deleted", "ours"]], True),                  # an entry since deleted is not counted
+    ([["deleted"]], False),
 ])
 def test_forecast_linked(forecasts, want):
     sources = [{"type": "grid", "config_entry_solar_forecast": ["x"]}] + [
         {"type": "solar", "stat_energy_from": f"sensor.pv{i}", "config_entry_solar_forecast": fc}
         for i, fc in enumerate(forecasts)]
-    assert f.forecast_linked(sources, "ours") is want
+    assert f.forecast_linked(sources, "ours", {"ours", "open_meteo"}) is want
 
 
 def test_forecast_linked_without_the_key():
-    assert f.forecast_linked([{"type": "solar", "stat_energy_from": "sensor.pv"}], "ours") is False
+    assert f.forecast_linked([{"type": "solar", "stat_energy_from": "sensor.pv"}], "ours", {"ours"}) is False
 
 
 # ---- learned range: day-ahead forecast against made ----
