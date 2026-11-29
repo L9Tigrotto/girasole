@@ -2901,7 +2901,7 @@ if (q.has("sweep")) {
         "advice soon: battery nearly full": kind === "soon" && chargeLevel >= HIGH,
         "advice low: battery not low, or there is sun and no grid": kind === "low" && !(chargeLevel < LOW && (solar < 100 || imp > 50)),
         "advice: battery low, the grid helping, and no warning": chargeLevel < LOW && imp > 50 && kind !== "low",
-        "battery at the floor at night: in the alarm colours": night && chargeLevel === FLOOR && (/--low/.test($(p, ".battery-word i")?.getAttribute("style")) || !$(p, ".advice.rest")),
+        "battery at the floor at night: advice not calm, or not red": night && chargeLevel === FLOOR && (!/--low/.test($(p, ".battery-word i")?.getAttribute("style")) || !$(p, ".advice.rest")),
         "advice: battery at the floor, no sun, and no warning": chargeLevel <= FLOOR && solar === 0 && kind !== "low",
         "advice low: empty lines and the floor do not match": kind === "low" && (chargeLevel <= FLOOR) !== (pool === "empty"),
         "advice refill: battery not low, or not charging from the sun": pool === "okRefill" && !(chargeLevel < LOW && line === "charging"),

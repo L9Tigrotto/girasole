@@ -116,7 +116,7 @@ The advice card shows one line a day from a pool that fits the moment. The pools
 - **`wait`** needs today's forecast under 55 percent of a usual day, and tomorrow's at least 1.5 times today's.
 - **`soon`, `later` and `wait`** read the Solar Forecast at `usual_days_weather`, and the forecast sensor at `weather`.
 - **One voice for timing.** While the washer line shows, it alone says when to run something. The card then drops `go`, `soon`, `later` and `wait`, and shows `ok` or a battery line (`okLasts`, `short`, `fills`). The built-in `low` and `empty` lines that speak of big loads are left out too.
-- At night with the battery at its floor and the grid carrying the house, the battery rests as it should: no alarm colours.
+- At night with the battery at its floor and the grid carrying the house, the battery rests as it should: the advice stays calm, with no red tile. The battery's ring and dot stay red, as at every low charge.
 
 ## Now
 

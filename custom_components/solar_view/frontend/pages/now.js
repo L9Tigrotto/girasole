@@ -123,9 +123,10 @@ function nowView({ data, sky, day, now, clock }) {
   const daytime = data.sun.elevation > (data.sun.rising ? SKY_NIGHT_DEG : 0);
   // Evening: the sun is setting and low enough for the dusk colours, or gone.
   const evening = !daytime || (!data.sun.rising && data.sun.elevation < SKY_DAY_DEG);
-  // At its floor at night the battery rests as it should, with the grid carrying the house: no alarm colours.
+  // At its floor at night the battery rests as it should, with the grid carrying the house: the advice stays calm.
+  // Its ring and dot stay red as at every low charge, so the colour never reads "good" beside "Empty".
   const rests = !daytime && word === "empty" && Math.round(n.chargeLevel) >= (battery ? battery.floor : 0);
-  const batteryColor = isLow(word) && !rests ? "--low" : "--battery";
+  const batteryColor = isLow(word) ? "--low" : "--battery";
   // The washer line alone says when to run something: beside it, the card keeps to the house and the battery.
   const plain = advice(n, data.forecast, daytime, word), timing = o?.best && ["go", "soon", "later", "wait"].includes(plain);
   const kind = outlookAdvice(timing ? "ok" : plain, o, word, sunCharging, daytime, evening, lastsH);
