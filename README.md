@@ -8,17 +8,17 @@ Any brand works, because it reads Home Assistant's own Energy settings. Three pa
 
 A Home Assistant integration that serves the page: no build step. Installs and updates through the Marketplace (HACS before Home Assistant 2026.11). No household or energy data leaves your Home Assistant: the integration asks Open-Meteo for the weather at your location and, with the Italian PUN estimate on, GME for its public prices (see [Privacy](docs/setup.md#privacy)).
 
-![Now, Energy and Money side by side on a desktop, light theme](docs/screenshots/desktop-light.png)
+![Now, Energy and Money side by side on a desktop, dark theme](docs/screenshots/desktop-dark.png)
 
 On a phone, one page at a time:
 
 <p>
-  <img src="docs/screenshots/phone-light-now.png" width="200" alt="Now page on a phone, light theme">
-  <img src="docs/screenshots/phone-light-energy.png" width="200" alt="Energy page on a phone, light theme">
-  <img src="docs/screenshots/phone-light-money.png" width="200" alt="Money page on a phone, light theme">
+  <img src="docs/screenshots/phone-dark-now.png" width="200" alt="Now page on a phone, dark theme">
+  <img src="docs/screenshots/phone-dark-energy.png" width="200" alt="Energy page on a phone, dark theme">
+  <img src="docs/screenshots/phone-dark-money.png" width="200" alt="Money page on a phone, dark theme">
 </p>
 
-[All screenshots](docs/screenshots.md), dark theme and the sky at dawn, midday, dusk and night included.
+[All screenshots](docs/screenshots.md), light theme and the sky at dawn, midday, dusk and night included.
 
 ## Quick start
 
