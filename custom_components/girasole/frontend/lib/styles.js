@@ -26,7 +26,7 @@ export const CSS = `
   /* Accents: amber, teal green, rose, plum, blue. They double as the marks on charts and rings (see markOf),
      3:1 or more on the lightest sky and on white. Sent is the grid colour, faded; savings (the money
      page's marks) a teal of their own. */
-  --sun:#a3650c; --battery:#277c61; --low:#b64259; --grid:#7956a8; --home:#2f6eae;
+  --sun:#b86a00; --battery:#277c61; --low:#b64259; --grid:#7956a8; --home:#2f6eae;
   --sent-mark:#8965b3; --return-mark:#277b72;
   --f:ui-rounded,"SF Pro Rounded","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -170,8 +170,8 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 .card:has(> .help){position:relative}
 .card:has(> .help) > h2{padding-right:34px}
 
-.big{font-weight:200;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.big small{font-size:.42em;font-weight:300;letter-spacing:0;margin-left:3px}
+.big{font-weight:400;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;font-weight:400;letter-spacing:0;margin-left:1px}
 
 /* Battery: the big ring centred on every screen height, the "?" in the top right corner. */
 .battery{padding-top:14px}
@@ -184,7 +184,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 .ring-mid{position:absolute;inset:auto 0;top:58.5%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none}
 .ring-mid .big{font-size:calc(52px / var(--zt))}
 /* The digits are what the eye centres, so an unseen % on the left balances the one on the right. */
-.ring-mid .big:has(small)::before{content:"%";visibility:hidden;font-size:.42em;font-weight:300;letter-spacing:0;margin-right:3px}
+.ring-mid .big:has(small)::before{content:"%";visibility:hidden;font-size:.42em;font-weight:400;letter-spacing:0;margin-right:1px}
 /* The battery's word and what it is doing centred under its ring. */
 .battery-say{min-width:0;text-align:center}
 .battery-word{display:flex;align-items:center;justify-content:center;gap:8px;font-size:calc(24px / var(--zt));font-weight:600;letter-spacing:-.01em;line-height:1.2}
@@ -236,7 +236,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
   color:transparent!important;background:var(--track);border-radius:var(--r-s);width:fit-content}
 /* The advice and washer sentences grey as spans, a bar a line, so a tile floated beside them (big text) stays clear. */
 .skel .big{display:inline-block}
-.skel :is(.readout dd,.battery-say p,.payback > p:not(.money)){margin-inline:auto}
+.skel :is(.readout dd,.battery-say p,.payback > p){margin-inline:auto}
 /* The headline keeps the box of the sentence shown last time, with the loading word over it. */
 .skel .now h1{position:relative;color:transparent}
 .skel .now h1::before{content:attr(data-wait);position:absolute;inset:0 0 auto;color:var(--ink)}
@@ -265,7 +265,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 
 /* ENERGY: Power origin's share ring, its text left aligned like every other card. NOW: the best time as a
    highlighted line, on the battery card or, without a charge reading, on a card of its own. MONEY: the
-   payback ring, centred, its text left aligned the same way. */
+   payback ring, its text centred under it. */
 .share .ring-mid .big{font-size:calc(44px / var(--zt))}
 /* The split ring (see splitRing): a smaller ring, with room above for the top label. Each label sits where
    its line starts: 16 viewBox units (8 % of the width) beside the ring, at the height of the ring's centre,
@@ -285,7 +285,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
    without labels, under the big ring and its sentence; beside them once there is room for its side labels. */
 .share{container:share / inline-size}
 .rings{display:flex;flex-direction:column;align-items:center}
-.rings-ahead{display:flex;justify-content:center;gap:24px;margin:10px 0 4px;padding:0;list-style:none}
+.rings-ahead{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:10px 0 4px;padding:0;list-style:none}
 .rings-ahead li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--t-s);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .share .rings-ahead .ring-box{width:100px;margin:0}
 .rings-ahead .ring .lead{display:none}
@@ -306,7 +306,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
   .share .part.left{right:auto;left:-12px;top:100%;translate:0 0;text-align:left}
   .share .part.right{left:auto;right:-12px;top:100%;translate:0 0}
 }
-.payback .money{margin-top:8px;font-size:var(--t-m);color:var(--ink-2)}
+.payback .money{margin-top:8px;font-size:var(--t-m);color:var(--ink-2);text-align:center}
 :is(.share,.payback) > h2{text-align:left}
 .best{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:var(--r-m);font-weight:600;text-align:left;
   background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--card-line);--tile:#f9e2af}
@@ -471,7 +471,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 /* A month's total between its charts, set off from the one below. */
 .month-total{margin:14px 0;padding:12px 0;border-bottom:1px solid var(--track)}
 .month-total .readout{margin:0}
-.month-total dd{font-size:calc(28px / var(--zt));font-weight:300;white-space:normal}
+.month-total dd{font-size:calc(28px / var(--zt));font-weight:400;white-space:normal}
 /* Where the month should end: an estimate, set smaller than the total on record beside it; under it at big
    text, so neither figure is cut from its unit. */
 .month-total .est dd{font-size:var(--t-l);font-weight:400}
@@ -481,7 +481,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 /* Payback once paid: a check in the full ring. */
 .payback .ring-mid .done{width:55px;height:55px;color:var(--sun-mark,var(--sun))}
 /* Payback before it is paid: what came back in the middle, the cost in the gap and named under the ring. */
-.payback .ring-mid .amount{font-size:calc(35px / var(--zt));font-weight:300;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.payback .ring-mid .amount{font-size:calc(35px / var(--zt));font-weight:400;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .payback .ring-name{margin-top:-2px;font-size:var(--t-s);color:var(--ink-2);text-align:center}
 /* Month balance, the picked month: the grid cost to the left of the middle line, what was saved and
    earned to the right, on one scale; each figure under its bar, the figures (see readout) under both. */
@@ -504,7 +504,7 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 .price{margin-top:12px}
 .price + .price{padding-top:12px;border-top:1px solid var(--track)}
 .price > .rate{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:var(--t-m);font-weight:500}
-.price b{margin-inline-start:auto;font-size:calc(28px / var(--zt));font-weight:300;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price b{margin-inline-start:auto;font-size:calc(28px / var(--zt));font-weight:400;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .price small{font-size:var(--t-s);font-weight:400;color:var(--ink-2)}
 .route{display:flex;align-items:center;gap:20px;margin-top:6px;font-size:var(--t-s);color:var(--ink-2)}
 .route svg{flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
@@ -660,6 +660,12 @@ dialog form > button{display:block;flex:none;min-height:44px;margin:12px 20px 16
 :host([big]) .days li{grid-template-columns:2.4em 26px minmax(0,1fr) 2em;gap:4px}
 :host([big]) .days .now-label{display:none}
 :host([big]) .days.with-use{margin-top:4px}
+/* Paged: the pages fade out just above the floating tab bar, so no text shows cut around it. The last card
+   ends above the fade; a control reached by keyboard scrolls clear of it. */
+@container (max-width:1003px){
+  .pager{mask-image:linear-gradient(#000 calc(100% - var(--foot,0px) - 6px),transparent calc(100% - var(--foot,0px) + 6px))}
+  .page{scroll-padding-bottom:calc(var(--foot,0px) + 6px)}
+}
 /* Wide panels: no paging, the pages stand side by side. */
 @container (min-width:1004px){
   /* Full width, so the wheel scrolls it over the bands beside the columns too; the padding keeps the
