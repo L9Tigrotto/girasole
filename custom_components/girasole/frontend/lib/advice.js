@@ -95,8 +95,7 @@ const loadLines = (strings) => new Set(Object.entries(LOAD_LINES).flatMap(([k, i
 // The built-in lines that name a machine you can list under `machines`, by pool and index (the same sentence at the
 // same index in every language): [text, machine] pairs. Such a line shows only when its machine is listed. The oven,
 // iron, vacuum, phone and plug lines are not machines you list, so they stay.
-const MACHINE_LINES = { go: { 0: "washer", 2: "dishwasher", 6: "dryer", 8: "washer", 10: "dishwasher", 14: "dryer", 15: "washer" },
-  later: { 0: "dishwasher" }, wait: { 0: "washer", 1: "washer", 2: "washer", 3: "washer", 4: "washer" } };
+const MACHINE_LINES = { go: { 0: "washer", 2: "dishwasher", 6: "dryer", 8: "washer", 10: "dishwasher", 14: "dryer", 15: "washer" } };
 const machineLines = (strings) => Object.entries(MACHINE_LINES).flatMap(([pool, byIndex]) =>
   Object.entries(byIndex).map(([index, machine]) => [strings.now.advice[pool][index], machine]));
 

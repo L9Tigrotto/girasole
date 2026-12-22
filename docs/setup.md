@@ -402,7 +402,7 @@ advice:
 
 `soon`, `later` and `wait` need a solar forecast. `short`, `okLasts` and `fills` need a level with house use. While the washer line shows, it alone says when to run something: the card then shows no `go`, `soon`, `later` or `wait` line, and none of the built-in `low` and `empty` lines that speak of big loads.
 
-Built-in lines that name the washer, the dryer or the dishwasher show only when that machine is listed under `machines`. Lines about the oven, the iron, the vacuum cleaner or a phone are not tied to a listed machine, and show always. If that leaves a `wait` or `later` pool empty, the card shows an `ok` line.
+Built-in lines that name the washer, the dryer or the dishwasher show only when that machine is listed under `machines`. Lines about the oven, the iron, the vacuum cleaner or a phone are not tied to a listed machine, and show always.
 
 With `advice_replace: true`, a pool that has lines of yours shows only those. Keep a line short enough for two rows on a phone.
 

@@ -170,7 +170,7 @@ Each language has its own file, `frontend/strings/xx.js`, named by the language 
 
 - Every line of `en` must be there, and the language must have its own name in `LANGUAGES` (in `girasole.js`). The gear lists it from there.
 - An advice pool can have its own lines, two or more, except `now.advice.go`. That one needs the same number of lines as in `en`, in the same order, since each line names the appliance its icon shows.
-- Some lines are found by their place in the pool, so keep the same sentence at the same index as in `en`: the lines about big loads in `low` and `empty` (`LOAD_LINES` in `lib/advice.js`), and the lines that name a washer, dryer or dishwasher in `go`, `later` and `wait` (`MACHINE_LINES`).
+- Some lines are found by their place in the pool, so keep the same sentence at the same index as in `en`: the lines about big loads in `low` and `empty` (`LOAD_LINES` in `lib/advice.js`), and the lines that name a washer, dryer or dishwasher in `go` (`MACHINE_LINES`).
 - `{date}` must stay the first placeholder of a line that has it: the page finds the date there to make it bold (`boldDate` in `lib/draw.js`).
 - `setup.setupPath` keeps its ` › ` between the steps: the page splits it there.
 - The gear shows a flag beside each language: add one for the code to `FLAG` in `lib/shell.js`.

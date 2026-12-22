@@ -173,7 +173,7 @@ function nowPage(v, lines, format, clock, now, loading) {
   };
   const a = v.advice, skip = a.washer ? LOAD_TEXT : null;
   // A built-in line that names a machine shows only when that machine is listed (see machineLines). A pool left
-  // empty by it (wait, later) has nothing to say: the advice is "ok", with its icon.
+  // empty by it (own lines alone that repeat such a line) has nothing to say: the advice is "ok", with its icon.
   const listed = (kind) => advicePool(lines, kind, a.word, a.sunCharging, a.daytime, skip).filter((l) => !MACHINE_OF.has(l) || a.listed.includes(MACHINE_OF.get(l)));
   let kind = a.kind, adviceLines = listed(kind);
   if (!adviceLines.length) adviceLines = listed(kind = "ok");
